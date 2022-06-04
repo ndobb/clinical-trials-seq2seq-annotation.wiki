@@ -74,17 +74,17 @@ intersect(
 ## Temporal or Numeric
 - [`eq()`]()
 
-### Other
+## Other
 - [`insur()`]()
 
-## Methods
+# Methods
 - [`.duration()`]()
 - [`.equiv()`]()
 - [`.mod()`]()
 - [`.num_filter()`]()
 - [`.temporality()`]()
 
-### `cond()`
+## `cond()`
 `cond()` are **conditions**, illnesses, or any other kind of afflictions patients may have.
 
 **Arguments** - 
