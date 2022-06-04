@@ -1,21 +1,67 @@
-# The Leaf Clinical Trials Logical Form Annotation Task 
+# The Leaf Clinical Trials (LCT) Logical Form Annotation Task 
 
 ## Functions
+**Functions** form the core of the logical form annotation task. Annotated functions, as in many programming languages, are alphanumeric names followed by opening and closing parentheses, e.g., `cond()`. 
 
 ### Clinical
+**Clinical functions** are the core of the LCT Logical Form Annotation, corresponding to biomedical measurements and physiological phenomena common in clinical trials criteria.
+
+**Arguments** - arguments to clinical functions are generally quoted text, e.g., `cond("diabetes")`. (The exception to this is `allergy()`, which can alternatively take `drug()` or `proc()` as arguments). Clinical functions which have no arguments, such as `cond()` or `proc()` indicate non-specific functions and thus have no arguments.
+
 - [`allergy()`]()
 - [`clin_score()`]()
 - [`cond()`]()
 - [`drug()`]()
 - [`lab()`]()
+- [`measurement()`]()
 - [`proc()`]()
 - [`obs()`]()
+- [`social_habit()`]()
 - [`survey_or_questionnaire()`]()
 - [`vital()`]()
 
 ### Conjunctive
+**Conjunctive functions**, `and()` and `or()`, are **used only as wrapper functions around [`eq()`]()s**. For example, the input sentence:
+
+`patients with eq(temporal_per(PAST)) or eq(temporal_per(PRESENT)) cond("elbow pain")` would be annotated with an `or()` function as:
+
+```js
+cond("elbow pain")
+  .temporality(
+    or(
+       eq(temporal_per(PAST)),
+       eq(temporal_per(PRESENT))
+    )
+  )
+```
+
+In other cases you may be *tempted* to use `or()` or `and()` with input sentences such as:
+
+`cond("diabetes") and vital("BMI") eq(op(GT), val("35"))`
+
+However this is actually a [`Set Operation`](), and would instead by annotated using [`intersect()`]():
+
+```js
+intersect(
+  cond("diabetes"),
+  vital("BMI")
+    .num_filter(
+      eq(op(GT), val("35"))
+    )
+)
+```
+
 - [`and()`]()
 - [`or()`]()
+
+### Demographic
+- [`adult()`]()
+- [`age()`]()
+- [`child()`]()
+- [`ethnic()`]()
+- [`family_member()`]()
+- [`female()`]()
+- [`male()`]()
 
 ### Sequential
 - [`after()`]()
@@ -40,13 +86,17 @@
 - [`.num_filter()`]()
 - [`.temporality()`]()
 
+
 Example:
 ```js
-'- Type 1 or Type 2 Diabetes'
+'- Type 1 or Type 2 Diabetes diagnosed in the past 2 years'
 
-'- mod("Type 1") or mod("Type 2") cond("Diabetes")'
+'- mod("Type 1") or mod("Type 2") cond("Diabetes") eq(temporal_per(PAST), val("2"), temporal_unit(YEAR))'
 
 cond("Diabetes")
   .mod("Type 1")
   .mod("Type 2")
+  .temporality(
+     eq(temporal_per(PAST), val("2"), temporal_unit(YEAR))
+  )
 ```
