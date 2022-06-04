@@ -1,9 +1,7 @@
-# The Leaf Clinical Trials (LCT) Logical Form Annotation Task 
-
-## Functions
+# Functions
 **Functions** form the core of the logical form annotation task. Annotated functions, as in many programming languages, are alphanumeric names followed by opening and closing parentheses, e.g., `cond()`. 
 
-### Clinical
+## Clinical
 **Clinical functions** are the core of the LCT Logical Form Annotation, corresponding to biomedical measurements and physiological phenomena common in clinical trials criteria.
 
 **Arguments** - arguments to clinical functions are generally quoted text, e.g., `cond("diabetes")`. (The exception to this is `allergy()`, which can alternatively take `drug()` or `proc()` as arguments). Clinical functions which have no arguments, such as `cond()` or `proc()` indicate non-specific functions and thus have no arguments.
@@ -20,7 +18,7 @@
 - [`survey_or_questionnaire()`]()
 - [`vital()`]()
 
-### Conjunctive
+## Conjunctive
 **Conjunctive functions**, `and()` and `or()`, are **used only as wrapper functions around [`eq()`]()s**. For example, the input sentence:
 
 `patients with eq(temporal_per(PAST)) or eq(temporal_per(PRESENT)) cond("elbow pain")` would be annotated with an `or()` function as:
@@ -54,7 +52,7 @@ intersect(
 - [`and()`]()
 - [`or()`]()
 
-### Demographic
+## Demographic
 - [`adult()`]()
 - [`age()`]()
 - [`child()`]()
@@ -63,17 +61,17 @@ intersect(
 - [`female()`]()
 - [`male()`]()
 
-### Sequential
+## Sequential
 - [`after()`]()
 - [`before()`]()
 - [`during()`]()
 - [`seq()`]()
 
-### Set Operations
+## Set Operations
 - [`intersect()`]()
 - [`union()`]()
 
-### Temporal or Numeric
+## Temporal or Numeric
 - [`eq()`]()
 
 ### Other
