@@ -8,9 +8,9 @@
 
 **Arguments** - arguments to clinical functions are generally quoted text, e.g., `cond("diabetes")`. (The exception to this is `allergy()`, which can alternatively take `drug()` or `proc()` as arguments). Clinical functions which have no arguments, such as `cond()` or `proc()` indicate non-specific functions and thus have no arguments.
 
-- [`allergy()`]()
-- [`clin_score()`]()
-- [`cond()`]()
+- [`allergy()`](#allergy)
+- [`clin_score()`](#clin_score)
+- [`cond()`](#condition)
 - [`drug()`]()
 - [`lab()`]()
 - [`measurement()`]()
@@ -86,7 +86,7 @@ intersect(
 - [`.num_filter()`]()
 - [`.temporality()`]()
 
-#### Condition
+### `cond()` - Conditions
 Example:
 ```js
 '- Type 1 or Type 2 Diabetes diagnosed in the past 2 years'
