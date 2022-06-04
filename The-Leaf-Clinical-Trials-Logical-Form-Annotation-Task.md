@@ -19,7 +19,7 @@
 - [`survey_or_questionnaire()`]()
 - [`vital()`]()
 
-## Conjunctive
+## Conjunctive and Negations
 **Conjunctive functions**, `and()` and `or()`, are **used only as wrapper functions around [`eq()`]()s**. For example, the input sentence:
 
 > 'patients with eq(temporal_per(PAST)) or eq(temporal_per(PRESENT)) cond("elbow pain")'
