@@ -63,6 +63,10 @@ intersect(
 - [`female()`]()
 - [`male()`]()
 
+## Indications and Contraindications
+- [`indication()`]()
+- [`contraindication()`]()
+
 ## Sequential
 - [`after()`]()
 - [`before()`]()
