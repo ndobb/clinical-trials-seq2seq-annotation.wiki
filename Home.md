@@ -39,7 +39,7 @@ In other cases you may be *tempted* to use `or()` or `and()` with input sentence
 
 `cond("diabetes") and vital("BMI") eq(op(GT), val("35"))`
 
-However this is actually a [`Set Operation`](), and would instead by annotated using [`intersect()`]():
+**However** this is actually a [`Set Operation`](), and should instead by annotated using [`intersect()`]():
 
 ```js
 intersect(
@@ -86,7 +86,7 @@ intersect(
 - [`.num_filter()`]()
 - [`.temporality()`]()
 
-
+#### Condition
 Example:
 ```js
 '- Type 1 or Type 2 Diabetes diagnosed in the past 2 years'
