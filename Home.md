@@ -13,6 +13,9 @@
 - [`survey_or_questionnaire()`]()
 - [`vital()`]()
 
+### Conjunctive
+- [`and()`]()
+- [`or()`]()
 
 ### Sequential
 - [`after()`]()
