@@ -10,7 +10,7 @@
 
 - [`allergy()`](#allergy)
 - [`clin_score()`](#clin_score)
-- [`cond()`](#condition)
+- [`cond()`](#cond)
 - [`drug()`]()
 - [`lab()`]()
 - [`measurement()`]()
@@ -86,8 +86,13 @@ intersect(
 - [`.num_filter()`]()
 - [`.temporality()`]()
 
-### `cond()` - Conditions
-Example:
+### `cond()`
+`cond()` are **conditions**, illnesses, or any other kind of afflictions patients may have.
+
+**Arguments** - 
+- Quoted Text, e.g., `cond("hypertension")`. A `cond()` with no quoted arguments is also acceptable and means a general reference to *any* condition.
+
+**Example** -
 ```js
 '- Type 1 or Type 2 Diabetes diagnosed in the past 2 years'
 
