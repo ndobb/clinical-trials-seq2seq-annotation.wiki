@@ -10,6 +10,7 @@
 - [`clin_score()`](#clin_score)
 - [`cond()`](#cond)
 - [`drug()`]()
+- [`enc()`]()
 - [`lab()`]()
 - [`measurement()`]()
 - [`proc()`]()
@@ -82,13 +83,20 @@ intersect(
 
 ## Other
 - [`insur()`]()
+- [`clinic()`]()
+- [`hosp()`]()
+- [`unit()`]()
 
 # Methods
 - [`.duration()`]()
 - [`.equiv()`]()
+- [`.intent()`]()
+- [`.loc()`]()
 - [`.mod()`]()
 - [`.num_filter()`]()
+- [`.possible()`]()
 - [`.temporality()`]()
+- [`.severity()`]()
 
 ## `cond()`
 `cond()` are **conditions**, illnesses, or any other kind of afflictions patients may have.
