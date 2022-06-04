@@ -53,6 +53,7 @@ intersect(
 ```
 
 - [`and()`]()
+- [`neg()`]()
 - [`or()`]()
 
 ## Demographic
