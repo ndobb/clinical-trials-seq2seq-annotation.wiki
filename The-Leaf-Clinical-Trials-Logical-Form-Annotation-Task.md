@@ -21,7 +21,9 @@
 ## Conjunctive
 **Conjunctive functions**, `and()` and `or()`, are **used only as wrapper functions around [`eq()`]()s**. For example, the input sentence:
 
-`patients with eq(temporal_per(PAST)) or eq(temporal_per(PRESENT)) cond("elbow pain")` would be annotated with an `or()` function as:
+> `patients with eq(temporal_per(PAST)) or eq(temporal_per(PRESENT)) cond("elbow pain")` 
+
+would be annotated with an `or()` function as:
 
 ```js
 cond("elbow pain")
@@ -35,7 +37,7 @@ cond("elbow pain")
 
 In other cases you may be *tempted* to use `or()` or `and()` with input sentences such as:
 
-`cond("diabetes") and vital("BMI") eq(op(GT), val("35"))`
+> `cond("diabetes") and vital("BMI") eq(op(GT), val("35"))`
 
 **However** this is actually a [`Set Operation`](), and should instead by annotated using [`intersect()`]():
 
