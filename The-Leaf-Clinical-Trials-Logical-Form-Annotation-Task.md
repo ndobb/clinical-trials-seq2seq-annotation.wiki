@@ -20,6 +20,11 @@
 - [`vital()`]()
 
 ## Conjunctive and Negations
+
+- [`and()`]()
+- [`neg()`]()
+- [`or()`]()
+
 **Conjunctive functions**, `and()` and `or()`, are **used only as wrapper functions around [`eq()`]()s**. For example, the input sentence:
 
 > 'patients with eq(temporal_per(PAST)) or eq(temporal_per(PRESENT)) cond("elbow pain")'
@@ -51,10 +56,6 @@ intersect(
     )
 )
 ```
-
-- [`and()`]()
-- [`neg()`]()
-- [`or()`]()
 
 ## Demographic
 - [`adult()`]()
