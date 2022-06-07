@@ -2,9 +2,6 @@
 **Functions** form the core of the logical form annotation task. Annotated functions, as in many programming languages, are alphanumeric names followed by opening and closing parentheses, e.g., `cond()`. 
 
 ## Clinical
-**Clinical functions** are the core of the LCT Logical Form Annotation, corresponding to biomedical measurements and physiological phenomena common in clinical trials criteria.
-
-**Arguments** - arguments to clinical functions are generally quoted text, e.g., `cond("diabetes")`. (The exception to this is `allergy()`, which can alternatively take `drug()` or `proc()` as arguments). Clinical functions which have no arguments, such as `cond()` or `proc()` indicate non-specific functions and thus have no arguments.
 
 - [`allergy()`](#allergy)
 - [`clin_score()`](#clin_score)
@@ -18,6 +15,10 @@
 - [`social_habit()`]()
 - [`survey_or_questionnaire()`]()
 - [`vital()`]()
+
+**Clinical functions** are the core of the LCT Logical Form Annotation, corresponding to biomedical measurements and physiological phenomena common in clinical trials criteria.
+
+**Arguments** - arguments to clinical functions are generally quoted text, e.g., `cond("diabetes")`. (The exception to this is `allergy()`, which can alternatively take `drug()` or `proc()` as arguments). Clinical functions which have no arguments, such as `cond()` or `proc()` indicate non-specific functions and thus have no arguments.
 
 ## Conjunctive and Negations
 
