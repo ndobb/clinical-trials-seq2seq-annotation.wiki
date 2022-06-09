@@ -141,7 +141,6 @@ To do so we must specify a [`seq()`]() in the format of:
 seq(
   <anchor event>,
   <next event> { before() | during() | after() },
-  <next next event> { before() | during() | after() },
   ...
 )
 ```
@@ -249,7 +248,6 @@ intersect(
 # Methods
 - [`.duration()`]()
 - [`.equiv()`]()
-- [`.intent()`]()
 - [`.loc()`]()
 - [`.mod()`]()
 - [`.num_filter()`]()
