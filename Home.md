@@ -25,7 +25,7 @@ In this case, the criterion specifies that patients must be [`cond("pregnant")`]
 1. As with most programming languages, there should be a comma separating the arguments
 2. Indentation is not strictly necessary but helps for readability
 
-Let's go through a few more examples.
+Let's go through a few examples.
 
 # Example 1
 ```js
@@ -35,6 +35,10 @@ Let's go through a few more examples.
 
 '-  age() eq(val("20"), op(BETWEEN), val("34"), temporal_unit(YEAR)) ;'
 ```
+
+This example introduces the [`eq()`]() function, which serves to wrap numeric and date comparisons. In general, you should really only need to copy and paste [`eq()`]() functions from the input criterion text and do not need to worry about their parameters. 
+
+The `age()`]() function does not take any parameters, but instead has a `.num_filter()`]() method called which takes the `eq()`]() as an argument.
 
 <details>
   <summary><strong>Answer<strong></summary>
