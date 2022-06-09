@@ -57,6 +57,8 @@ The [`age()`]() function does not take any parameters, but instead has a [`.num_
     proc("arytenoid adduction") )'
 ```
 
+This example states that patients **must have had** a `proc("laryngeal framework surgery")` which **occurred in the past** (`eq(temporal_per(PAST))`). Moreover, the examples states that `proc("thyroplasty")` and `proc("arytenoid adduction")` should be considered **equivalent** to proc("laryngeal framework surgery").
+
 <details>
   <summary><strong>Answer<strong></summary>
   
@@ -74,9 +76,10 @@ The [`age()`]() function does not take any parameters, but instead has a [`.num_
 '-  cond("Pregnant") or cond("lactating") female()'
 ```
 
+This example states that patients **must be** `cond("Pregnant")` **or** `cond("lactating")`, but in **either case must also be** `female()`. 
+
 <details>
   <summary><strong>Answer<strong></summary>
-  
   
   ![ex4](https://user-images.githubusercontent.com/10424962/172923049-f8ca222c-5276-4eb4-af82-65cb42750838.gif)
 
