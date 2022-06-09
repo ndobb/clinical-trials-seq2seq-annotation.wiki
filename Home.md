@@ -1,4 +1,4 @@
-The goal of the **Leaf Clinical Trials Logical Form Annotation Task** (hereafter simply *logical form annotation*) is to create a corpus of clinical trials eligibility criterion sentences with associated logical forms. The logical forms look similar to a series of nested functions and chained methods in JavaScript or Python, and in fact are designed to be valid code in those languages in order to simplify the annotation task.
+The goal of the **Leaf Clinical Trials Logical Form Annotation Task** (hereafter simply *logical form annotation*) is to create a corpus of clinical trials eligibility criterion with associated logical forms. The logical forms look similar to a series of nested functions and chained methods in JavaScript or Python, and in fact are designed to be valid code in those languages in order to simplify the annotation task.
 
 Each example input criterion is composed of three parts:
 
