@@ -95,6 +95,8 @@ This example states that patients **must be** `cond("Pregnant")` **or** `cond("l
     eq(op(GT), val("30"), unit("kg"), unit("m 2")) )'
 ```
 
+This example states that `vital("body mass index")` > 30 should be **equivalent to** `cond("obesity")`, while the acronym `vital("BMI")` is in turn **equivalent to** `vital("body mass index")`. 
+
 <details>
   <summary><strong>Answer<strong></summary>
   
@@ -112,10 +114,43 @@ This example states that patients **must be** `cond("Pregnant")` **or** `cond("l
     drug("anti PD - 1 agent") except() drug("nivolumab")'
 ```
 
+This example finds patients who've had either `proc("immunotherapy")` **or** any kind of treatment [`.using()`]() `drug("anti PD - 1 agent")` with the exception of `drug("nivolumab")`.
+
 <details>
   <summary><strong>Answer<strong></summary>
   
   ![ex6](https://user-images.githubusercontent.com/10424962/172923869-225437bc-a40d-45de-b738-e2d6c03fa952.gif)
+
+</details>
+
+# Example 6
+```js
+'INC'
+
+'-  Present to Stanford Emergency Department as a trauma with a major operative lower extremity injury'
+
+'-  enc() to loc(hosp("Stanford Emergency Department")) as a obs("trauma") with a 
+    mod("major operative lower extremity") obs("injury")'
+```
+
+This example introduces a sequence of events, or [`seq()`](). The example states that patients must have been seen at `loc(hosp("Stanford Emergency Department"))` with `obs("trauma")`, for a `mod("major operative lower extremity") obs("injury")` - all **at the same time**. 
+
+To do so we must specify a [`seq()`]() in the format of:
+
+```js
+seq(
+  <anchor event>,
+  <next event> { before() | during() | after() },
+  <next next event> { before() | during() | after() },
+  ...
+)
+```
+
+
+<details>
+  <summary><strong>Answer<strong></summary>
+  
+  ![ex7](https://user-images.githubusercontent.com/10424962/172930666-f1838d65-c931-4a77-8815-2e355d754976.gif)
 
 </details>
 
