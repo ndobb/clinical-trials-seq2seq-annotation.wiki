@@ -73,7 +73,8 @@ Let's go through a few more examples.
 <details>
   <summary><strong>Answer<strong></summary>
   
-  ![ex2](https://user-images.githubusercontent.com/10424962/172922036-3c2e006f-1f65-4bb6-b50b-a6810eb93500.gif)
+  
+  ![ex4](https://user-images.githubusercontent.com/10424962/172923049-f8ca222c-5276-4eb4-af82-65cb42750838.gif)
 
 </details>
 
@@ -90,7 +91,7 @@ Let's go through a few more examples.
 <details>
   <summary><strong>Answer<strong></summary>
   
-  ![ex2](https://user-images.githubusercontent.com/10424962/172922036-3c2e006f-1f65-4bb6-b50b-a6810eb93500.gif)
+  ![ex5](https://user-images.githubusercontent.com/10424962/172923290-8a95c01c-4056-496e-81a8-0f9fe93be7f5.gif)
 
 </details>
 
@@ -100,14 +101,14 @@ Let's go through a few more examples.
 
 '-  prior immunotherapy or treatment with another anti PD - 1 agent besides nivolumab'
 
-'-  eq(temporal_per(PAST) proc("immunotherapy") or proc() with other 
+'-  eq(temporal_per(PAST)) proc("immunotherapy") or proc() with another 
     drug("anti PD - 1 agent") except() drug("nivolumab")'
 ```
 
 <details>
   <summary><strong>Answer<strong></summary>
   
-  ![ex2](https://user-images.githubusercontent.com/10424962/172922036-3c2e006f-1f65-4bb6-b50b-a6810eb93500.gif)
+  ![ex6](https://user-images.githubusercontent.com/10424962/172923869-225437bc-a40d-45de-b738-e2d6c03fa952.gif)
 
 </details>
 
