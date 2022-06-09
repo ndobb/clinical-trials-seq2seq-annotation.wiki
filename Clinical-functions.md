@@ -12,7 +12,6 @@
 - [`proc()`](#proc)
 - [`obs()`](#obs)
 - [`social_habit()`](#social_habit)
-- [`survey_or_questionnaire()`](#survey_or_questionnaire)
 - [`vital()`]()
 
 ## `allergy()`
@@ -123,7 +122,8 @@ drug("psychotropic medications")
 
 'adult patients ( age 18 and above ) who admitted to burn unit during sampling period'
 
-'adult() patients ( eq(op(GTEQ),val("18")) ) who enc(INPATIENT) to loc(unit("burn unit")) during sampling period'
+'adult() patients ( eq(op(GTEQ),val("18")) ) who enc(INPATIENT) to 
+ loc(unit("burn unit")) during sampling period'
 
 intersect(
     adult()
@@ -148,7 +148,8 @@ intersect(
 
 '-  Chronic kidney disease with a Glomerular Filtration Rate < 50 ml / min'
 
-'-  chronic() cond("kidney disease") with a lab("Glomerular Filtration Rate") eq(op(LT), val("50"), unit("ml"), per(MINUTE))'
+'-  chronic() cond("kidney disease") with a lab("Glomerular Filtration Rate") 
+    eq(op(LT), val("50"), unit("ml"), per(MINUTE))'
 
 intersect(
     cond("kidney disease")
@@ -173,7 +174,8 @@ intersect(
 
 '-  Macular thickness above 300 microns at baseline'
 
-'-  measurement("Macular thickness") eq(op(GT), val("300"), unit("microns")) at baseline'
+'-  measurement("Macular thickness") eq(op(GT), val("300"), unit("microns")) 
+    at baseline'
 
 measurement("Macular thickness")
     .num_filter(
@@ -186,7 +188,7 @@ measurement("Macular thickness")
 
 **Arguments** - 
 - Quoted Text, e.g., `proc("chemotherapy")`, **or**
-- A function with no arguments is also acceptable as a general reference to *any* proc.
+- A function with no arguments is also acceptable as a general reference to *any* procedure.
 
 **Example** -
 ```js
@@ -194,7 +196,8 @@ measurement("Macular thickness")
 
 '1.  history of prior laser treatment or vitrectomy in the study eye ;'
 
-'1.  eq(temporal_per(PAST)) proc("laser treatment") or proc("vitrectomy") in the study mod("eye") ;'
+'1.  eq(temporal_per(PAST)) proc("laser treatment") or proc("vitrectomy") 
+     in the study mod("eye") ;'
 
 union(
     proc("laser treatment"),
@@ -206,3 +209,78 @@ union(
 .mod("eye")
 ```
 
+## `obs()`
+`ops()` represents any kind of general observation not otherwise specified.
+
+**Arguments** - 
+- Quoted Text, e.g., `obs("trauma")`, **or**
+- A function with no arguments is also acceptable as a general reference to *any* observation.
+
+**Example** -
+```js
+'EXC'
+
+'-  Severe orbital or ophthalmic injury'
+
+'-  severity(SEVERE) mod("orbital") or mod("ophthalmic") obs("injury")'
+
+obs("injury")
+    .severity(SEVERE)
+    .mod("orbital")
+    .mod("ophthalmic")
+```
+
+## `social_habit()`
+`social_habit()` represents a personal habit outside of a hospital setting.
+
+**Arguments** - 
+- Quoted Text, e.g., `social_habit("resistance exercise")`
+
+**Example** -
+```js
+'INC'
+
+'-  Not drinking more than 2 alcoholic drinks per day'
+
+'-  neg() social_habit("drinking") eq(op(GT), val("2"), unit("alcoholic drinks"), per(DAY))'
+
+neg(
+    social_habit("drinking")
+        .num_filter(
+            eq(op(GT), val("2"), unit("alcoholic drinks"), per(DAY))
+        )
+)
+```
+
+## `vital()`
+`vital()` represents a blood pressure reading, weight, height, or related measurement type.
+
+**Arguments** - 
+- Quoted Text, e.g., `vital("body mass index")`
+
+**Example** -
+```js
+'INC'
+
+'-  Systolic blood pressure ≥ 130 mmHg OR diastolic blood pressure ≥ 80 mmHg ( or on hypertension medication )'
+
+'-  vital("Systolic blood pressure") eq(op(GTEQ), val("130"), unit("mmHg")) OR vital("diastolic blood pressure") eq(op(GTEQ), val("80"), unit("mmHg")) ( or eq(temporal_per(PRESENT)) cond("hypertension") drug() )'
+
+union(
+    vital("Systolic blood pressure")
+        .num_filter(
+            eq(op(GTEQ), val("130"), unit("mmHg"))
+        ), 
+    vital("diastolic blood pressure")
+        .num_filter(
+            eq(op(GTEQ), val("80"), unit("mmHg"))
+        ), 
+    drug()
+        .for(
+            cond("hypertension")
+        )
+        .temporality(
+            eq(temporal_per(PRESENT))
+        )
+)
+```
