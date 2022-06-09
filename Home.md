@@ -25,6 +25,21 @@ In this case, the criterion specifies that patients must be [`cond("pregnant")`]
 1. As with most programming languages, there should be a comma separating the arguments
 2. Indentation is not strictly necessary but helps for readability
 
+Let's go through a few more examples.
+
+# Example 1
+```js
+'INC'
+
+'-  age 20 - 34 years ;'
+
+'-  age() eq(val("20"), op(BETWEEN), val("34"), temporal_unit(YEAR)) ;'
+```
+
+# Example 2
+
+# Example 3
+
 # Functions
 **Functions** form the core of the logical form annotation task. Annotated functions, as in many programming languages, are alphanumeric names followed by opening and closing parentheses, e.g., `cond()`. 
 
