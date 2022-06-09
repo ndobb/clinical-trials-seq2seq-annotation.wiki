@@ -76,7 +76,7 @@ This example states that patients **must have had** a `proc("laryngeal framework
 '-  cond("Pregnant") or cond("lactating") female()'
 ```
 
-This example states that patients **must be** `cond("Pregnant")` **or** `cond("lactating")`, but in **either case must also be** `female()`. 
+This example states that patients **must be** `cond("Pregnant")` **or** `cond("lactating")`, but in **either case must also be** `female()`. The [`union`]() function allows us to indicate that patients can be `cond("Pregnant")` or `cond("lactating")`, and the wrapping [`intersect`]() function ensures that they also be `female()`.
 
 <details>
   <summary><strong>Answer<strong></summary>
