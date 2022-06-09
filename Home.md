@@ -37,8 +37,40 @@ Let's go through a few more examples.
 ```
 
 # Example 2
+```js
+'EXC'
+
+'-  Previous laryngeal framework surgery ( any type of thyroplasty , arytenoid adduction )'
+
+'-  eq(temporal_per(PAST)) proc("laryngeal framework surgery") ( any type of proc("thyroplasty") , proc("arytenoid adduction") )'
+```
 
 # Example 3
+```js
+'EXC'
+
+'-  Pregnant or lactating woman'
+
+'-  cond("Pregnant") or cond("lactating") female()'
+```
+
+# Example 4
+```js
+'INC'
+
+'-  obesity ( body mass index [ BMI ] > 30 kg / m 2 )'
+
+'-  cond("obesity") ( vital("body mass index") [ vital("BMI") ] eq(op(GT), val("30"), unit("kg"), unit("m 2")) )'
+```
+
+# Example 5
+```js
+'EXC'
+
+'-  prior immunotherapy or treatment with another anti PD - 1 agent besides nivolumab'
+
+'-  eq(temporal_per(PAST) proc("immunotherapy") or proc() with other drug("anti PD - 1 agent") except() drug("nivolumab")'
+```
 
 # Functions
 **Functions** form the core of the logical form annotation task. Annotated functions, as in many programming languages, are alphanumeric names followed by opening and closing parentheses, e.g., `cond()`. 
