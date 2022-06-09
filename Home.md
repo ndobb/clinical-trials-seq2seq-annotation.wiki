@@ -37,13 +37,10 @@ Let's go through a few more examples.
 ```
 
 <details>
-  <summary>Click to expand!</summary>
+  <summary><strong>Answer<strong></summary>
   
-  ## Heading
-  1. A numbered
-  2. list
-     * With some
-     * Sub bullets
+  ![ex2](https://user-images.githubusercontent.com/10424962/172922036-3c2e006f-1f65-4bb6-b50b-a6810eb93500.gif)
+
 </details>
 
 # Example 2
@@ -56,6 +53,14 @@ Let's go through a few more examples.
     proc("arytenoid adduction") )'
 ```
 
+<details>
+  <summary><strong>Answer<strong></summary>
+  
+  
+  ![ex3](https://user-images.githubusercontent.com/10424962/172922527-bc55fe66-53ac-40c3-8d2c-91ce3ec4edb4.gif)
+
+</details>
+
 # Example 3
 ```js
 'EXC'
@@ -64,6 +69,13 @@ Let's go through a few more examples.
 
 '-  cond("Pregnant") or cond("lactating") female()'
 ```
+
+<details>
+  <summary><strong>Answer<strong></summary>
+  
+  ![ex2](https://user-images.githubusercontent.com/10424962/172922036-3c2e006f-1f65-4bb6-b50b-a6810eb93500.gif)
+
+</details>
 
 # Example 4
 ```js
@@ -75,6 +87,13 @@ Let's go through a few more examples.
     eq(op(GT), val("30"), unit("kg"), unit("m 2")) )'
 ```
 
+<details>
+  <summary><strong>Answer<strong></summary>
+  
+  ![ex2](https://user-images.githubusercontent.com/10424962/172922036-3c2e006f-1f65-4bb6-b50b-a6810eb93500.gif)
+
+</details>
+
 # Example 5
 ```js
 'EXC'
@@ -84,6 +103,13 @@ Let's go through a few more examples.
 '-  eq(temporal_per(PAST) proc("immunotherapy") or proc() with other 
     drug("anti PD - 1 agent") except() drug("nivolumab")'
 ```
+
+<details>
+  <summary><strong>Answer<strong></summary>
+  
+  ![ex2](https://user-images.githubusercontent.com/10424962/172922036-3c2e006f-1f65-4bb6-b50b-a6810eb93500.gif)
+
+</details>
 
 # Functions
 **Functions** form the core of the logical form annotation task. Annotated functions, as in many programming languages, are alphanumeric names followed by opening and closing parentheses, e.g., `cond()`. 
