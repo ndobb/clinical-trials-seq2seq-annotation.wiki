@@ -36,7 +36,7 @@ Let's go through a few examples.
 '-  age() eq(val("20"), op(BETWEEN), val("34"), temporal_unit(YEAR)) ;'
 ```
 
-This example introduces the [`eq()`]() function, which serves to wrap numeric and date comparisons. In general, you should really only need to copy and paste [`eq()`]() functions from the input criterion text and do not need to worry about their parameters. 
+This example introduces the [`eq()`]() function, which serves to wrap numeric and date comparisons. In general, you should simply copy and paste [`eq()`]() functions from the input criterion text and do not need to worry about their parameters. 
 
 The `age()`]() function does not take any parameters, but instead has a `.num_filter()`]() method called which takes the `eq()`]() as an argument.
 
