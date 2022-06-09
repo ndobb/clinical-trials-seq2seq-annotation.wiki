@@ -68,7 +68,7 @@ union(
 
 **Arguments** - 
 - Quoted Text, e.g., `cond("hypertension")`, **or**
-- A function with no arguments is also acceptable and means a general reference to *any* condition.
+- A function with no arguments is also acceptable as a general reference to *any* condition.
 
 **Example** -
 ```js
@@ -89,7 +89,7 @@ cond("Diabetes")
 
 **Arguments** - 
 - Quoted Text, e.g., `drug("psychotropic medications")`, **or**
-- A function with no arguments is also acceptable and means a general reference to *any* drug.
+- A function with no arguments is also acceptable as a general reference to *any* drug.
 
 **Example** -
 ```js
@@ -114,7 +114,8 @@ drug("psychotropic medications")
   - `OUTPATIENT`
   - `EMERGENCY`
   - `TRANSFER`
-  - `REFERRAL`
+  - `REFERRAL`, **or**
+- A function with no argument is also acceptable as a general reference to *any* type of encounter.
 
 **Example** -
 ```js
@@ -133,3 +134,75 @@ intersect(
         .loc(unit("burn unit"))
 )
 ```
+
+## `lab()`
+`lab()` represents a laboratory test performed.
+
+**Arguments** - 
+- Quoted Text, e.g., `drug("psychotropic medications")`, **or**
+- A function with no arguments is also acceptable as a general reference to *any* lab.
+
+**Example** -
+```js
+'EXC'
+
+'-  Chronic kidney disease with a Glomerular Filtration Rate < 50 ml / min'
+
+'-  chronic() cond("kidney disease") with a lab("Glomerular Filtration Rate") eq(op(LT), val("50"), unit("ml"), per(MINUTE))'
+
+intersect(
+    cond("kidney disease")
+        .chronic(), 
+    lab("Glomerular Filtration Rate")
+        .num_filter(
+            eq(op(LT), val("50"), unit("ml"), per(MINUTE))
+        )
+)
+```
+
+## `measurement()`
+`measurement()` represents any sort of measurement that is not a lab, vital, or other specified type.
+
+**Arguments** - 
+- Quoted Text, e.g., `measurement("Macular thickness")`, **or**
+- A function with no arguments is also acceptable as a general reference to *any* lab.
+
+**Example** -
+```js
+'EXC'
+
+'-  Macular thickness above 300 microns at baseline'
+
+'-  measurement("Macular thickness") eq(op(GT), val("300"), unit("microns")) at baseline'
+
+measurement("Macular thickness")
+    .num_filter(
+        eq(op(GT), val("300"), unit("microns"))
+    )
+```
+
+## `proc()`
+`proc()` represents a procedure performed or treatment provided.
+
+**Arguments** - 
+- Quoted Text, e.g., `proc("chemotherapy")`, **or**
+- A function with no arguments is also acceptable as a general reference to *any* proc.
+
+**Example** -
+```js
+'EXC'
+
+'1.  history of prior laser treatment or vitrectomy in the study eye ;'
+
+'1.  eq(temporal_per(PAST)) proc("laser treatment") or proc("vitrectomy") in the study mod("eye") ;'
+
+union(
+    proc("laser treatment"),
+    proc("vitrectomy")
+)
+.temporality(
+    eq(temporal_per(PAST))
+)
+.mod("eye")
+```
+
