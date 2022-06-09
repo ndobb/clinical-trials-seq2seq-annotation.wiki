@@ -3,11 +3,11 @@ The goal of the **Leaf Clinical Trials Logical Form Annotation Task** (hereafter
 Each example input criterion is composed of three parts:
 
 ```js
-/* (1) */ 'EXC'  
+'EXC'  
 
-/* (2) */ '-  Pregnant women'
+'-  Pregnant women'
 
-/* (3) */ '-  cond("Pregnant") female()'
+'-  cond("Pregnant") female()'
 ```
 
 1. `EXC` or `INC` indicates whether the criterion is part of the **inclusion** or **exclusion** criteria. Often this is irrelevant to a given annotation, but may be useful for context.
