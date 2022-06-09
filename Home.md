@@ -42,7 +42,8 @@ Let's go through a few more examples.
 
 '-  Previous laryngeal framework surgery ( any type of thyroplasty , arytenoid adduction )'
 
-'-  eq(temporal_per(PAST)) proc("laryngeal framework surgery") ( any type of proc("thyroplasty") , proc("arytenoid adduction") )'
+'-  eq(temporal_per(PAST)) proc("laryngeal framework surgery") ( any type of proc("thyroplasty") , 
+    proc("arytenoid adduction") )'
 ```
 
 # Example 3
@@ -60,7 +61,8 @@ Let's go through a few more examples.
 
 '-  obesity ( body mass index [ BMI ] > 30 kg / m 2 )'
 
-'-  cond("obesity") ( vital("body mass index") [ vital("BMI") ] eq(op(GT), val("30"), unit("kg"), unit("m 2")) )'
+'-  cond("obesity") ( vital("body mass index") [ vital("BMI") ] 
+    eq(op(GT), val("30"), unit("kg"), unit("m 2")) )'
 ```
 
 # Example 5
@@ -69,7 +71,8 @@ Let's go through a few more examples.
 
 '-  prior immunotherapy or treatment with another anti PD - 1 agent besides nivolumab'
 
-'-  eq(temporal_per(PAST) proc("immunotherapy") or proc() with other drug("anti PD - 1 agent") except() drug("nivolumab")'
+'-  eq(temporal_per(PAST) proc("immunotherapy") or proc() with other 
+    drug("anti PD - 1 agent") except() drug("nivolumab")'
 ```
 
 # Functions
