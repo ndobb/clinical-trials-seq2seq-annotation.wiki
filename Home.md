@@ -156,9 +156,12 @@ seq(
 ```js
 'INC'
 
-'-  Systolic blood pressure ≥ 130 mmHg OR diastolic blood pressure ≥ 80 mmHg ( or on hypertension medication )'
+'-  Systolic blood pressure ≥ 130 mmHg OR diastolic blood pressure ≥ 80 mmHg 
+    ( or on hypertension medication )'
 
-'-  vital("Systolic blood pressure") eq(op(GTEQ), val("130"), unit("mmHg")) OR vital("diastolic blood pressure") eq(op(GTEQ), val("80"), unit("mmHg")) ( or eq(temporal_per(PRESENT)) cond("hypertension") drug() )'
+'-  vital("Systolic blood pressure") eq(op(GTEQ), val("130"), unit("mmHg")) OR 
+    vital("diastolic blood pressure") eq(op(GTEQ), val("80"), unit("mmHg")) ( or 
+    eq(temporal_per(PRESENT)) cond("hypertension") drug() )'
 ```
 
 This example includes several [`union()`]() arguments (`vital("Systolic blood pressure")` or `vital("diastolic blood pressure")` or a `drug()`) and also introduces the [`.for()`]() method indicating drugs used as treatment [`.for()`]() `cond("hypertension")`.
