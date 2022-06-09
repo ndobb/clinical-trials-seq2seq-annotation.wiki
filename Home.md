@@ -20,7 +20,10 @@ Annotators should focus on item **(3)**, and code the annotated logical form 2 l
 
 ![ex1](https://user-images.githubusercontent.com/10424962/172855329-debd335d-4015-4649-9318-ccac50fc0ec4.gif)
 
-Before 
+In this case, the criterion specifies that patients must be [`cond("pregnant")`](../wiki/clinical) **and** [`female()`](../wiki/demographics), and thus we use an [`intersect()`]() function with those two criteria in the order they are named. Note that:
+
+1. As with most programming languages, there should be a comma separating the arguments
+2. Indentation is not strictly necessary but helps for readability
 
 # Functions
 **Functions** form the core of the logical form annotation task. Annotated functions, as in many programming languages, are alphanumeric names followed by opening and closing parentheses, e.g., `cond()`. 
