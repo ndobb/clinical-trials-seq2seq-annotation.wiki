@@ -1,3 +1,9 @@
+The goal of the **Leaf Clinical Trials Logical Form Annotation Task** (hereafter simply *logical form annotation*) is to create a corpus of clinical trials eligibility criterion sentences with associated logical forms. The logical forms look similar to a series of nested functions and chained methods in JavaScript or Python, and in fact are designed to be valid code in those languages in order to simplify the annotation task.
+
+For example:
+![ex1](https://user-images.githubusercontent.com/10424962/172855329-debd335d-4015-4649-9318-ccac50fc0ec4.gif)
+
+
 # Functions
 **Functions** form the core of the logical form annotation task. Annotated functions, as in many programming languages, are alphanumeric names followed by opening and closing parentheses, e.g., `cond()`. 
 
