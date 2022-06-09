@@ -38,7 +38,7 @@ Let's go through a few examples.
 
 This example introduces the [`eq()`]() function, which serves to wrap numeric and date comparisons. In general, you should simply copy and paste [`eq()`]() functions from the input criterion text and do not need to worry about their parameters. 
 
-The `age()`]() function does not take any parameters, but instead has a `.num_filter()`]() method called which takes the `eq()`]() as an argument.
+The [`age()`]() function does not take any parameters, but instead has a [`.num_filter()`]() method called which takes the [`eq()`]() as an argument.
 
 <details>
   <summary><strong>Answer<strong></summary>
