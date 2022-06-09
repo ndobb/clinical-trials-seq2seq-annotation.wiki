@@ -5,14 +5,14 @@
 - [`allergy()`](#allergy)
 - [`clin_score()`](#clin_score)
 - [`cond()`](#cond)
-- [`drug()`]()
-- [`enc()`]()
-- [`lab()`]()
-- [`measurement()`]()
-- [`proc()`]()
-- [`obs()`]()
-- [`social_habit()`]()
-- [`survey_or_questionnaire()`]()
+- [`drug()`](#drug)
+- [`enc()`](#enc)
+- [`lab()`](#lab)
+- [`measurement()`](#measurement)
+- [`proc()`](#proc)
+- [`obs()`](#obs)
+- [`social_habit()`](#social_habit)
+- [`survey_or_questionnaire()`](#survey_or_questionnaire)
 - [`vital()`]()
 
 ## `allergy()`
@@ -37,6 +37,29 @@ union(
     contraindication(
         drug("morphine")
     )
+)
+```
+
+## `clin_score()`
+`clin_score()` represents clinical scoring systems by which a patient is scored by.
+
+**Arguments** - 
+- Quoted Text, e.g., `clin_score("Eastern Cooperative Oncology Group")`
+
+**Example** -
+```js
+'EXC'
+
+'-  Heart failure NYHA class III or IV ,'
+
+'-  cond("Heart failure") clin_score("NYHA") class eq(val("III"), val("IV")) ,'
+
+union(
+    cond("Heart failure"),
+    clin_score("NYHA")
+        .num_filter(
+            eq(val("III"), val("IV"))
+        )
 )
 ```
 
