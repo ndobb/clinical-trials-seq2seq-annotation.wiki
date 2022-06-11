@@ -1,0 +1,2 @@
+- [`intersect()`](#intersect)
+- [`union()`](#union)
