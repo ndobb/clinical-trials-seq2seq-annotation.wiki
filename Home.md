@@ -176,26 +176,25 @@ This example includes several `union()` arguments (`vital("Systolic blood pressu
 # Functions
 **Functions** form the core of the logical form annotation task. Annotated functions, as in many programming languages, are alphanumeric names followed by opening and closing parentheses, e.g., `cond()`. 
 
-## Clinical
+## [Clinical](../wiki/clinical-functions)
 
-- [`allergy()`](#allergy)
-- [`clin_score()`](#clin_score)
-- [`cond()`](#cond)
-- [`drug()`]()
-- [`enc()`]()
-- [`lab()`]()
-- [`measurement()`]()
-- [`proc()`]()
-- [`obs()`]()
-- [`social_habit()`]()
-- [`survey_or_questionnaire()`]()
-- [`vital()`]()
+- [`allergy()`](../wiki/clinical-functions#allergy)
+- [`clin_score()`](../wiki/clinical-functions#clin_score)
+- [`cond()`](../wiki/clinical-functions#cond)
+- [`drug()`](../wiki/clinical-functions#drug)
+- [`enc()`](../wiki/clinical-functions#enc)
+- [`lab()`](../wiki/clinical-functions#lab)
+- [`measurement()`](../wiki/clinical-functions#measurement)
+- [`proc()`](../wiki/clinical-functions#proc)
+- [`obs()`](../wiki/clinical-functions#obs)
+- [`social_habit()`](../wiki/clinical-functions#social_habit)
+- [`vital()`](../wiki/clinical-functions#vital)
 
-## Conjunctive and Negations
+## [Conjunctive and Negations](../wiki/clinical-functions/#conjunctive-and-negation-functions)
 
-- [`and()`]()
-- [`neg()`]()
-- [`or()`]()
+- [`and()`](../wiki/clinical-functions/#conjunctive-and-negation-functions#and)
+- [`neg()`](../wiki/clinical-functions/#conjunctive-and-negation-functions#neg)
+- [`or()`](../wiki/clinical-functions/#conjunctive-and-negation-functions#or)
 
 ## Demographic
 - [`adult()`]()
