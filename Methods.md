@@ -1,0 +1,12 @@
+- [`.duration()`](#duration)
+- [`.equiv()`](#equiv)
+- [`.except()`](#except)
+- [`.loc()`](#loc)
+- [`.mod()`](#mod)
+- [`.num_filter()`](#num_filter)
+- [`.pol()`](#pol)
+- [`.possible()`](#possible)
+- [`.temporality()`](#temporality)
+- [`.severity()`](#severity)
+
+## .duration()
