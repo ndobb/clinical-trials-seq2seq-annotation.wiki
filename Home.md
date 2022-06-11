@@ -215,9 +215,9 @@ This example includes several `union()` arguments (`vital("Systolic blood pressu
 - [`female()`](../wiki/Demographic-functions#female)
 - [`male()`](../wiki/Demographic-functions#male)
 
-## Indications and Contraindications
-- [`indication()`]()
-- [`contraindication()`]()
+## [Indications and Contraindications](../wiki/Indication-and-Contraindication-functions)
+- [`indication()`](../wiki/Indication-and-Contraindication-functions#indication)
+- [`contraindication()`](../wiki/Indication-and-Contraindication-functions#contraindication)
 
 ## Sequential
 - [`after()`]()
