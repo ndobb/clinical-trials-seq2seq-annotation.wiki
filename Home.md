@@ -191,47 +191,11 @@ This example includes several `union()` arguments (`vital("Systolic blood pressu
 - [`survey_or_questionnaire()`]()
 - [`vital()`]()
 
-**Clinical functions** are the core of the LCT Logical Form Annotation, corresponding to biomedical measurements and physiological phenomena common in clinical trials criteria.
-
-**Arguments** - arguments to clinical functions are generally quoted text, e.g., `cond("diabetes")`. (The exception to this is `allergy()`, which can alternatively take `drug()` or `proc()` as arguments). Clinical functions which have no arguments, such as `cond()` or `proc()` indicate non-specific functions and thus have no arguments.
-
 ## Conjunctive and Negations
 
 - [`and()`]()
 - [`neg()`]()
 - [`or()`]()
-
-**Conjunctive functions**, `and()` and `or()`, are **used only as wrapper functions around `eq()`s**. For example, the input sentence:
-
-> **patients with eq(temporal_per(PAST)) or eq(temporal_per(PRESENT)) cond("elbow pain")**
-
-would be annotated with an `or()` function as:
-
-```js
-cond("elbow pain")
-  .temporality(
-    or(
-       eq(temporal_per(PAST)),
-       eq(temporal_per(PRESENT))
-    )
-  )
-```
-
-In other cases you may be *tempted* to use `or()` or `and()` with input sentences such as:
-
-> **cond("diabetes") and vital("BMI") eq(op(GT), val("35"))**
-
-**However** this is actually a [`Set Operation`](#set-operations), and should instead by annotated using [`intersect()`]():
-
-```js
-intersect(
-  cond("diabetes"),
-  vital("BMI")
-    .num_filter(
-      eq(op(GT), val("35"))
-    )
-)
-```
 
 ## Demographic
 - [`adult()`]()
