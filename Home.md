@@ -190,11 +190,11 @@ This example includes several `union()` arguments (`vital("Systolic blood pressu
 - [`social_habit()`](../wiki/clinical-functions#social_habit)
 - [`vital()`](../wiki/clinical-functions#vital)
 
-## [Conjunctive and Negations](../wiki/clinical-functions/#conjunctive-and-negation-functions)
+## [Conjunctive and Negations](../wiki/Conjunctive-and-Negation-functions)
 
-- [`and()`](../wiki/clinical-functions/#conjunctive-and-negation-functions#and)
-- [`neg()`](../wiki/clinical-functions/#conjunctive-and-negation-functions#neg)
-- [`or()`](../wiki/clinical-functions/#conjunctive-and-negation-functions#or)
+- [`and()`](../wiki/Conjunctive-and-Negation-functions#conjunctive-and-negation-functions#and)
+- [`neg()`](../wiki/Conjunctive-and-Negation-functions#conjunctive-and-negation-functions#neg)
+- [`or()`](../wiki/Conjunctive-and-Negation-functions#conjunctive-and-negation-functions#or)
 
 ## Demographic
 - [`adult()`]()
