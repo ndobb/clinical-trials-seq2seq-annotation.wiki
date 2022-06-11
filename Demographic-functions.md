@@ -1,28 +1,33 @@
 **Demographic functions**, alongside [Clinical functions](../wiki/clinical-functions), form the main part of criteria present in clinical trials eligibility descriptions. Demographics functions are used in the annotation to describe demographic traits of humans, such as (`age()`)(#age) or gender.
 
-- [`and()`](#and)
-- [`neg()`](#neg)
-- [`or()`](#or)
+- [`adult()`](#adult)
+- [`age()`](#age)
+- [`child()`](#child)
+- [`ethnic()`](#ethnic)
+- [`family_member()`](#family_member)
+- [`female()`](#female)
+- [`male()`](#male)
 
-## `and()`
-`and()` indicates that two `eq()`s must both be true. 
+## `adult()`
+`adult()` represents a criterion for adult patients (i.e., over 18 years of age). 
 
 **Arguments** - 
-- Two or more `eq()`s.
+- No arguments.
 
 **Example** -
 ```js
 'INC'
 
-'-  Past use of opioids in the preceding three months .'
+'adult patients ( age 18 and above ) who admitted to burn unit during sampling period'
 
-'-  eq(temporal_per(PAST)) use of drug("opioids") in the eq(temporal_per(PAST), val("three"), temporal_unit(MONTH)) '
+'adult() patients ( eq(op(GTEQ),val("18")) ) who enc(INPATIENT) to loc(unit("burn unit")) during sampling period'
 
-drug("opioids")
-  .temporality(
-    and(
-      eq(temporal_per(PAST)),
-      eq(temporal_per(PAST), val("three"), temporal_unit(MONTH))
-    )
-  )
+intersect(
+    adult()
+        .equiv(
+            age().num_filter(eq(op(GTEQ), val("18")))
+        ),
+    enc(INPATIENT)
+        .loc(unit("burn unit"))
+)
 ```
