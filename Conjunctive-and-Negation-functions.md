@@ -3,8 +3,8 @@
 **`neg()` is the only negation function**.
 
 - [`and()`](#and)
-- [`or()`](#or)
 - [`neg()`](#neg)
+- [`or()`](#or)
 
 ## `and()`
 `and()` indicates that two `eq()`s must both be true. 
