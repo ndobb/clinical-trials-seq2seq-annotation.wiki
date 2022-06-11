@@ -26,6 +26,7 @@ In this case, the criterion specifies that patients must be `cond("pregnant")` *
 2. Indentation is not strictly necessary but helps for readability
 
 **What is 'augmented' text and why use that instead of raw text?**
+
 The LCT corpus has existing **named entity recognition** and **relation extraction** models. 'Augmented' text refers to leveraging the existing models to replace raw text with named entities similar to the annotation output. This **simplifies the annotation & Seq2Seq model training task**. For example, replacing the text "diabetes" with `cond("diabetes")` obviates the need for a Seq2Seq model to learn that "diabetes" is a condition and thus the model needs only to learn where to *position* `cond("diabetes")`.
 
 Let's go through a few examples.
@@ -41,7 +42,7 @@ Let's go through a few examples.
 
 This example introduces the `eq()` function, which serves to wrap numeric and date comparisons. In general, you should simply copy and paste `eq()` functions from the input criterion text and do not need to worry about their parameters. 
 
-The `age()` function does not take any parameters, but instead has a `.num_filter() method called which takes the `eq()` as an argument.
+The `age()` function does not take any parameters, but instead has a `.num_filter()` method called which takes the `eq()` as an argument.
 
 <details>
   <summary><strong>Answer<strong></summary>
