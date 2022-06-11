@@ -122,3 +122,53 @@ union(
   )
 )
 ```
+
+## `female()`
+`female()` represents a patient who identifies as female. 
+
+**Arguments** - 
+- No arguments.
+
+**Example** -
+```js
+'EXC'
+
+'-  Pregnant or lactating women'
+
+'-  cond("Pregnant") or cond("lactating") female()'
+
+intersect(
+    union(
+        cond("Pregnant"), 
+        cond("lactating")
+    ),
+    female()
+)
+```
+
+## `male()`
+`male()` represents a patient who identifies as male. 
+
+**Arguments** - 
+- No arguments.
+
+**Example** -
+```js
+'INC'
+
+'-  Male or Female , aged 40 years to 85 years .'
+
+'-  male() or female() , age() eq(val("40"), temporal_unit(YEAR), op(BETWEEN), val("85"), temporal_unit(YEAR)) .'
+
+intersect(
+  union(
+    male(), 
+    female()
+  ), 
+  age()
+    .num_filter(
+      eq(val("40"), temporal_unit(YEAR), op(BETWEEN), val("85"), temporal_unit(YEAR))
+    )
+)
+```
+
