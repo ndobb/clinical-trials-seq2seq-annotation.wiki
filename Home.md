@@ -29,8 +29,9 @@ Annotators should focus on item **(3)**, and code the annotated logical form 2 l
 
 In this case, the criterion specifies that patients must be `cond("pregnant")` **and** `female()`, and thus we use an `intersect()` function with those two criteria in the order they are named. Note that:
 
-1. As with most programming languages, there should be a comma separating the arguments
-2. Indentation is not strictly necessary but helps for readability
+1. **As with most programming languages, there should be a comma separating the arguments**
+2. **Indentation is not strictly necessary but helps for readability**
+3. **Functions and methods should be written in the order (left-to-right) they appear in the text**
 
 Let's go through a few examples.
 
