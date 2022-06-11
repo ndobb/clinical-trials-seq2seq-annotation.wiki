@@ -33,9 +33,8 @@ intersect(
 )
 ```
 
-
 ## `age()`
-`age()` represents an criterion for age. 
+`age()` represents a criterion for age. 
 
 **Arguments** - 
 - No arguments.
@@ -54,4 +53,72 @@ age()
   .num_filter(
     eq(val("21"), temporal_unit(YEAR), op(LTEQ))
   )
+```
+
+## `child()`
+`child()` represents children. 
+
+**Arguments** - 
+- No arguments.
+
+**Example** -
+```js
+'EXC'
+
+'-  Children who are deceased prior to the family being approached for study participation'
+
+'-  child() who are death() prior to the family being approached for study participation'
+
+intersect(
+  child(),
+  death()
+)
+```
+
+## `ethnic()`
+`ethnic()` represents an ethnicity, race, or ethnic heritage. 
+
+**Arguments** - 
+- Quoted text, e.g., `ethnic("black")`
+
+**Example** -
+```js
+'INC'
+
+'-  self - identity as African American'
+
+'-  self - identity as ethnic("African American")'
+
+ethnic("African American")
+```
+
+## `family_member()`
+`family_member()` represents a member of a patient's family. 
+
+**Arguments** - 
+- No arguments.
+
+**Example** -
+```js
+'EXC'
+
+'-  Hypersensitivity to fluoridated anesthetics or history of malignant hyperthermia 
+    in the patient or family'
+
+'-  cond("Hypersensitivity") to mod("fluoridated anesthetics") or eq(temporal_per(PAST)) 
+    of cond("malignant hyperthermia") in the patient or family_member()'
+
+union(
+  cond("Hypersensitivity")
+    .mod("fluoridated anesthetics"), 
+  union(
+    cond("malignant hyperthermia"),
+    family_member(
+      cond("malignant hyperthermia")
+    )
+  )
+  .temporality(
+    eq(temporal_per(PAST))
+  )
+)
 ```
