@@ -25,6 +25,9 @@ In this case, the criterion specifies that patients must be [`cond("pregnant")`]
 1. As with most programming languages, there should be a comma separating the arguments
 2. Indentation is not strictly necessary but helps for readability
 
+## What is 'augmented' text and why use that instead of raw text?
+The LCT corpus has existing **named entity recognition** and **relation extraction** models. 'Augmented' text refers to leveraging the existing models to replace raw text with named entities similar to the annotation output. This **simplifies the annotation & Seq2Seq model training task**. For example, replacing the text "diabetes" with `cond("diabetes")` obviates the need for a Seq2Seq model to learn that "diabetes" is a condition and thus the model needs only to learn where to *position* `cond("diabetes")`.
+
 Let's go through a few examples.
 
 # Example 1
@@ -36,9 +39,9 @@ Let's go through a few examples.
 '-  age() eq(val("20"), op(BETWEEN), val("34"), temporal_unit(YEAR)) ;'
 ```
 
-This example introduces the [`eq()`]() function, which serves to wrap numeric and date comparisons. In general, you should simply copy and paste [`eq()`]() functions from the input criterion text and do not need to worry about their parameters. 
+This example introduces the `eq()` function, which serves to wrap numeric and date comparisons. In general, you should simply copy and paste `eq()` functions from the input criterion text and do not need to worry about their parameters. 
 
-The [`age()`]() function does not take any parameters, but instead has a [`.num_filter()`]() method called which takes the [`eq()`]() as an argument.
+The `age()` function does not take any parameters, but instead has a `.num_filter() method called which takes the `eq()` as an argument.
 
 <details>
   <summary><strong>Answer<strong></summary>
@@ -76,7 +79,7 @@ This example states that patients **must have had** a `proc("laryngeal framework
 '-  cond("Pregnant") or cond("lactating") female()'
 ```
 
-This example states that patients **must be** `cond("Pregnant")` **or** `cond("lactating")`, but in **either case must also be** `female()`. The [`union`]() function allows us to indicate that patients can be `cond("Pregnant")` or `cond("lactating")`, and the wrapping [`intersect`]() function ensures that they also be `female()`.
+This example states that patients **must be** `cond("Pregnant")` **or** `cond("lactating")`, but in **either case must also be** `female()`. The `union` function allows us to indicate that patients can be `cond("Pregnant")` or `cond("lactating")`, and the wrapping `intersect` function ensures that they also be `female()`.
 
 <details>
   <summary><strong>Answer<strong></summary>
@@ -114,7 +117,7 @@ This example states that `vital("body mass index")` > 30 should be **equivalent 
     drug("anti PD - 1 agent") except() drug("nivolumab")'
 ```
 
-This example finds patients who've had either `proc("immunotherapy")` **or** any kind of treatment [`.using()`]() `drug("anti PD - 1 agent")` with the exception of `drug("nivolumab")`.
+This example finds patients who've had either `proc("immunotherapy")` **or** any kind of treatment `.using()` `drug("anti PD - 1 agent")` with the exception of `drug("nivolumab")`.
 
 <details>
   <summary><strong>Answer<strong></summary>
@@ -133,9 +136,9 @@ This example finds patients who've had either `proc("immunotherapy")` **or** any
     mod("major operative lower extremity") obs("injury")'
 ```
 
-This example introduces a sequence of events, or [`seq()`](). The example states that patients must have been seen at `loc(hosp("Stanford Emergency Department"))` with `obs("trauma")`, for a `mod("major operative lower extremity") obs("injury")` - all **at the same time**. 
+This example introduces a sequence of events, or `seq()`. The example states that patients must have been seen at `loc(hosp("Stanford Emergency Department"))` with `obs("trauma")`, for a `mod("major operative lower extremity") obs("injury")` - all **at the same time** (or, at least in the course of the same encounter). 
 
-To do so we must specify a [`seq()`]() in the format of:
+To do so we must specify a `seq()` in the format of:
 
 ```js
 seq(
@@ -164,7 +167,7 @@ seq(
     eq(temporal_per(PRESENT)) cond("hypertension") drug() )'
 ```
 
-This example includes several [`union()`]() arguments (`vital("Systolic blood pressure")` or `vital("diastolic blood pressure")` or a `drug()`) and also introduces the [`.for()`]() method indicating drugs used as treatment [`.for()`]() `cond("hypertension")`.
+This example includes several `union()` arguments (`vital("Systolic blood pressure")` or `vital("diastolic blood pressure")` or a `drug()`) and also introduces the `.for()` method indicating drugs used as treatment `.for()` `cond("hypertension")`.
 
 <details>
   <summary><strong>Answer<strong></summary>
@@ -201,7 +204,7 @@ This example includes several [`union()`]() arguments (`vital("Systolic blood pr
 - [`neg()`]()
 - [`or()`]()
 
-**Conjunctive functions**, `and()` and `or()`, are **used only as wrapper functions around [`eq()`]()s**. For example, the input sentence:
+**Conjunctive functions**, `and()` and `or()`, are **used only as wrapper functions around `eq()`s**. For example, the input sentence:
 
 > **patients with eq(temporal_per(PAST)) or eq(temporal_per(PRESENT)) cond("elbow pain")**
 
