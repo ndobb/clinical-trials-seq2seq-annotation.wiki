@@ -1,0 +1,2 @@
+- [`indication()`](#indication)
+- [`contraindication()`](#contraindication)
