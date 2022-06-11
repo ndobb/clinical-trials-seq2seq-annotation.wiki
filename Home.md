@@ -205,14 +205,14 @@ This example includes several `union()` arguments (`vital("Systolic blood pressu
 - [`neg()`](../wiki/Conjunctive-and-Negation-functions#conjunctive-and-negation-functions#neg)
 - [`or()`](../wiki/Conjunctive-and-Negation-functions#conjunctive-and-negation-functions#or)
 
-## Demographic
-- [`adult()`]()
-- [`age()`]()
-- [`child()`]()
-- [`ethnic()`]()
-- [`family_member()`]()
-- [`female()`]()
-- [`male()`]()
+## [Demographic](../wiki/Demographic-functions)
+- [`adult()`](../wiki/Demographic-functions#adult)
+- [`age()`](../wiki/Demographic-functions#age)
+- [`child()`](../wiki/Demographic-functions#child)
+- [`ethnic()`](../wiki/Demographic-functions#ethnic)
+- [`family_member()`](../wiki/Demographic-functions#family_member)
+- [`female()`](../wiki/Demographic-functions#female)
+- [`male()`](../wiki/Demographic-functions#male)
 
 ## Indications and Contraindications
 - [`indication()`]()
