@@ -232,11 +232,11 @@ This example includes several `union()` arguments (`vital("Systolic blood pressu
 ## [Temporal or Numeric](../wiki/Temporal-or-Numeric-functions)
 - [`eq()`](../wiki/Temporal-or-Numeric-functions#eq)
 
-## Other
-- [`insur()`]()
-- [`clinic()`]()
-- [`hosp()`]()
-- [`unit()`]()
+## [Other](../wiki/Other-functions)
+- [`insur()`](../wiki/Other-functions#insur)
+- [`clinic()`](../wiki/Other-functions#clinic)
+- [`hosp()`](../wiki/Other-functions#hosp)
+- [`unit()`](../wiki/Other-functions#unit)
 
 # Methods
 - [`.duration()`]()
