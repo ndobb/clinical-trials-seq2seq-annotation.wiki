@@ -1,4 +1,4 @@
-**Demographic functions**, alongside [Clinical functions](../wiki/clinical-functions), form the main part of criteria present in clinical trials eligibility descriptions. Demographics functions are used in the annotation to describe demographic traits of humans, such as [`age()`(#age) or gender.
+**Demographic functions**, alongside [Clinical functions](../wiki/clinical-functions), form the main part of criteria present in clinical trials eligibility descriptions. Demographics functions are used in the annotation to describe demographic traits of humans, such as [`age()`](#age) or gender.
 
 - [`adult()`](#adult)
 - [`age()`](#age)
