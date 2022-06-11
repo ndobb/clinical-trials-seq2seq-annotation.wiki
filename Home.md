@@ -245,6 +245,7 @@ This example includes several `union()` arguments (`vital("Systolic blood pressu
 - [`.loc()`]()
 - [`.mod()`]()
 - [`.num_filter()`]()
+- [`.pol()`]()
 - [`.possible()`]()
 - [`.temporality()`]()
 - [`.severity()`]()
