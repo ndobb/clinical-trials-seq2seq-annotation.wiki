@@ -20,14 +20,38 @@
 
 'adult patients ( age 18 and above ) who admitted to burn unit during sampling period'
 
-'adult() patients ( eq(op(GTEQ),val("18")) ) who enc(INPATIENT) to loc(unit("burn unit")) during sampling period'
+'adult() patients ( eq(op(GTEQ),val("18")) ) who enc(INPATIENT) to loc(unit("burn unit")) 
+ during sampling period'
 
 intersect(
-    adult()
-        .equiv(
-            age().num_filter(eq(op(GTEQ), val("18")))
-        ),
-    enc(INPATIENT)
-        .loc(unit("burn unit"))
+  adult()
+    .equiv(
+      age().num_filter(eq(op(GTEQ), val("18")))
+    ),
+  enc(INPATIENT)
+    .loc(unit("burn unit"))
 )
+```
+
+
+## `age()`
+`age()` represents an criterion for age. 
+
+**Arguments** - 
+- No arguments.
+
+**Example** -
+```js
+'INC'
+
+'-  Patients aged 21 years or younger at the time of enrollment on this study of any gender , 
+    race or ethnicity .'
+
+'-  Patients age() eq(val("21"), temporal_unit(YEAR), op(LTEQ)) at the time of enrollment on 
+    this study of any gender , race or ethnicity .'
+
+age()
+  .num_filter(
+    eq(val("21"), temporal_unit(YEAR), op(LTEQ))
+  )
 ```
