@@ -36,7 +36,7 @@ Let's go through a few examples.
 
 # Examples
 
-# Example 1
+## Example 1
 ```js
 'INC'
 
@@ -56,7 +56,7 @@ The `age()` function does not take any parameters, but instead has a `.num_filte
 
 </details>
 
-# Example 2
+## Example 2
 ```js
 'EXC'
 
@@ -76,7 +76,7 @@ This example states that patients **must have had** a `proc("laryngeal framework
 
 </details>
 
-# Example 3
+## Example 3
 ```js
 'EXC'
 
@@ -94,7 +94,7 @@ This example states that patients **must be** `cond("Pregnant")` **or** `cond("l
 
 </details>
 
-# Example 4
+## Example 4
 ```js
 'INC'
 
@@ -113,7 +113,7 @@ This example states that `vital("body mass index")` > 30 should be **equivalent 
 
 </details>
 
-# Example 5
+## Example 5
 ```js
 'EXC'
 
@@ -132,7 +132,7 @@ This example finds patients who've had either `proc("immunotherapy")` **or** any
 
 </details>
 
-# Example 6
+## Example 6
 ```js
 'INC'
 
@@ -161,7 +161,7 @@ seq(
 
 </details>
 
-# Example 7
+## Example 7
 ```js
 'INC'
 
