@@ -119,7 +119,7 @@ This example finds patients who've had either `proc("immunotherapy")` **or** any
 <details>
   <summary><strong>Answer<strong></summary>
   
-  ![ex6](https://user-images.githubusercontent.com/10424962/172923869-225437bc-a40d-45de-b738-e2d6c03fa952.gif)
+  ![ex6](https://user-images.githubusercontent.com/10424962/173191616-472fd322-4f65-437a-a5cf-d489b736f974.gif)
 
 </details>
 
