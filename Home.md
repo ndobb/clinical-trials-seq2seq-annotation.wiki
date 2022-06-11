@@ -240,6 +240,7 @@ This example includes several `union()` arguments (`vital("Systolic blood pressu
 # Methods
 - [`.duration()`]()
 - [`.equiv()`]()
+- [`.except()`]()
 - [`.loc()`]()
 - [`.mod()`]()
 - [`.num_filter()`]()
