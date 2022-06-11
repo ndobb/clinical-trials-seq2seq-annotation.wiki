@@ -1,6 +1,6 @@
 - [Task Description](#task-description)
 - [Examples](#examples)
-- [Functions](#functions]
+- [Functions](#functions)
 - [Methods](#methods)
 
 # Task Description
