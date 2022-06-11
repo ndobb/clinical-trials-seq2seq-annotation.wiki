@@ -219,11 +219,11 @@ This example includes several `union()` arguments (`vital("Systolic blood pressu
 - [`indication()`](../wiki/Indication-and-Contraindication-functions#indication)
 - [`contraindication()`](../wiki/Indication-and-Contraindication-functions#contraindication)
 
-## Sequential
-- [`after()`]()
-- [`before()`]()
-- [`during()`]()
-- [`seq()`]()
+## [Sequential](../wiki/Sequential-functions)
+- [`after()`](../wiki/Sequential-functions#after)
+- [`before()`](../wiki/Sequential-functions#before)
+- [`during()`](../wiki/Sequential-functions)
+- [`seq()`](../wiki/Sequential-functions#seq)
 
 ## Set Operations
 - [`intersect()`]()
