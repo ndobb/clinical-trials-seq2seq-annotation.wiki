@@ -255,6 +255,7 @@ This example includes several `union()` arguments (`vital("Systolic blood pressu
 - [`clinic()`](../wiki/Other-functions#clinic)
 - [`hosp()`](../wiki/Other-functions#hosp)
 - [`unit()`](../wiki/Other-functions#unit)
+- [`risk()`](../wiki/Other-functions#risk)
 
 # [Methods](../wiki/Methods)
 - [`.duration()`](../wiki/Methods#duration)
