@@ -1,4 +1,5 @@
 - [Task Description](#task-description)
+- [Tools](#tools)
 - [Examples](#examples)
 - [Functions](#functions)
 - [Methods](#methods)
@@ -32,6 +33,23 @@ In this case, the criterion specifies that patients must be `cond("pregnant")` *
 1. **As with most programming languages, there should be a comma separating the arguments**
 2. **Indentation is not strictly necessary but helps for readability**
 3. **Functions and methods should be written in the order (left-to-right) they appear in the text**
+
+# Tools
+This annotation task should be done using [Visual Studio Code](https://code.visualstudio.com/) or a similar IDE. As each annotation file is technically valid JavaScript code, this allows the annotator to leverage VS Code's syntax highlighting and validation.
+
+The file structure of the annotation looks like:
+
+```sh
+- completed
+  - batch1
+  - batch2
+- reviewing
+  - batch1
+  - batch2
+```
+
+As each annotation file is finished, move the completed file from the `Reviewing/batch<x>` folder to the corresponding `Completed/batch<x>` folder:
+![tool1](https://user-images.githubusercontent.com/10424962/173407774-9eedea10-8652-44d8-9875-e1150df2f08b.gif)
 
 Let's go through a few examples.
 
