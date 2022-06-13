@@ -75,6 +75,9 @@ intersect(
     drug("nicotine") , and drug("marijuana")'
 
 cond("substance use disorder")
+    .severity(
+        eq(op(GT), val(MILD))
+    )
     .using(
         drug()
             .except(
@@ -82,9 +85,6 @@ cond("substance use disorder")
                 drug("nicotine"), 
                 drug("marijuana")
             )
-    )
-    .severity(
-        eq(op(GT), val(MILD))
     )
 ```
 
