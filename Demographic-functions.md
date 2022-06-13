@@ -79,7 +79,7 @@ intersect(
 `ethnic()` represents an ethnicity, race, or ethnic heritage. 
 
 **Arguments** - 
-- Quoted text, e.g., `ethnic("black")`
+- Quoted text, e.g., `ethnic("Chinese")`
 
 **Example** -
 ```js
