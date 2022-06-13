@@ -2,7 +2,7 @@
 - [`contraindication()`](#contraindication)
 
 ## `indication()`
-`indication()` represents a proc() or drug() which the patient may benefit from, but has likely not yet begun.
+`indication()` represents a `proc()` or `drug()` which the patient may benefit from, but has likely not yet begun.
 
 **Arguments** - 
 - One or more functions.
