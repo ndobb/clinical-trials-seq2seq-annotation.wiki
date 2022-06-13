@@ -50,9 +50,9 @@ intersect(
     this study of any gender , race or ethnicity .'
 
 age()
-  .num_filter(
-    eq(val("21"), temporal_unit(YEAR), op(LTEQ))
-  )
+    .num_filter(
+        eq(val("21"), temporal_unit(YEAR), op(LTEQ))
+    )
 ```
 
 ## `child()`
@@ -70,8 +70,8 @@ age()
 '-  child() who are death() prior to the family being approached for study participation'
 
 intersect(
-  child(),
-  death()
+    child(),
+    death()
 )
 ```
 
@@ -109,17 +109,17 @@ ethnic("African American")
     of cond("malignant hyperthermia") in the patient or family_member()'
 
 union(
-  cond("Hypersensitivity")
-    .mod("fluoridated anesthetics"), 
-  union(
-    cond("malignant hyperthermia"),
-    family_member(
-      cond("malignant hyperthermia")
+    cond("Hypersensitivity")
+        .mod("fluoridated anesthetics"), 
+    union(
+        cond("malignant hyperthermia"),
+        family_member(
+          cond("malignant hyperthermia")
+        )
     )
-  )
-  .temporality(
-    eq(temporal_per(PAST))
-  )
+    .temporality(
+        eq(temporal_per(PAST))
+    )
 )
 ```
 
@@ -162,14 +162,14 @@ intersect(
     eq(val("40"), temporal_unit(YEAR), op(BETWEEN), val("85"), temporal_unit(YEAR)) .'
 
 intersect(
-  union(
-    male(), 
-    female()
-  ), 
-  age()
-    .num_filter(
-      eq(val("40"), temporal_unit(YEAR), op(BETWEEN), val("85"), temporal_unit(YEAR))
-    )
+    union(
+        male(), 
+        female()
+    ), 
+    age()
+        .num_filter(
+            eq(val("40"), temporal_unit(YEAR), op(BETWEEN), val("85"), temporal_unit(YEAR))
+        )
 )
 ```
 
