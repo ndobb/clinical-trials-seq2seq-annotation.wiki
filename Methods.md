@@ -172,3 +172,77 @@ intersect(
 org("Helicobacter pylori")
     .pol(NEGATIVE)
 ```
+
+## .possible()
+`.possible()` indicates that a condition (or other function) may be unproven or unknown.
+
+**Arguments** - 
+- No arguments.
+
+**Example** -
+```js
+'INC'
+
+'-  Female patients who have symptoms consistent with endometriosis such as pelvic pain , dysmenorrhea , deep dyspareunia , and infertility'
+
+'-  female() patients who have possible() consistent with cond("endometriosis") such as mod("pelvic") obs("pain") , cond("dysmenorrhea") , cond("deep dyspareunia") , and cond("infertility")'
+
+intersect(
+    female(), 
+    cond("endometriosis")
+        .possible()
+        .equiv(
+            obs("pain")
+                .mod("pelvic"),
+            cond("dysmenorrhea"),
+            cond("deep dyspareunia"),
+            cond("infertility")
+        )
+)
+```
+
+## .temporality()
+`.temporality()` represents a filter of time or dates.
+
+**Arguments** - 
+- An `eq()`, `and()`, or `or()`.
+
+**Example** -
+```js
+'INC'
+
+'-  Have not participated in any systematic exercise program for at least six months prior to the start of this project .'
+
+'-  Have neg() participated in any mod("systematic") proc("exercise program") for eq(op(GTEQ), val("six"), temporal_unit(MONTH)) prior to the start of this project .'
+
+ neg(
+    proc("exercise program")
+        .mod("systematic")
+        .temporality(
+            eq(op(GTEQ), val("six"), temporal_unit(MONTH))
+        )
+    )
+```
+
+## .severity()
+`.severity()` represents the severity of a condition.
+
+**Arguments** - 
+- An all-caps enum-like value of one of the following:
+  - `MILD`
+  - `MODERATE`
+  - `SEVERE`
+
+**Example** -
+```js
+'EXC'
+
+'-  Severe orbital or ophthalmic injury'
+
+'-  severity(SEVERE) mod("orbital") or mod("ophthalmic") obs("injury")'
+
+obs("injury")
+    .severity(SEVERE)
+    .mod("orbital")
+    .mod("ophthalmic")
+```
