@@ -22,7 +22,7 @@ Each example input criterion is composed of three parts:
 
 2. The **original "raw" criterion**.
 
-3. The **augmented criterion**, with relevant spans of text replaced with named entities. 'Augmented' refers to leveraging the existing named entity recognition models to replace raw text with named entities similar to the annotation output. This **simplifies the annotation & Seq2Seq model training task**. For example, replacing the text "diabetes" with `cond("diabetes")` obviates the need for a Seq2Seq model to learn that "diabetes" is a condition and thus the Seq2Seq model needs only to learn where to *position* `cond("diabetes")`.
+3. The **augmented criterion**, with relevant spans of text replaced with named entities. 'Augmented' refers to leveraging the existing named entity recognition models to replace raw text with named entities similar to the annotation output. This simplifies the annotation & Seq2Seq model training task. For example, replacing the text "diabetes" with `cond("diabetes")` obviates the need for a Seq2Seq model to learn that "diabetes" is a condition and thus the model needs only to learn where to *position* `cond("diabetes")`.
 
 Annotators should focus on item **(3)**, and code the annotated logical form 2 lines below it:
 
