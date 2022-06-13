@@ -21,7 +21,8 @@
 
 '-  Patients suffering from chronic pain due to tennis elbow for at least 3 months'
 
-'-  Patients suffering from chronic() obs("pain") due to cond("tennis elbow") for eq(op(GTEQ), val("3"), temporal_unit(MONTH))'
+'-  Patients suffering from chronic() obs("pain") due to cond("tennis elbow") 
+    for eq(op(GTEQ), val("3"), temporal_unit(MONTH))'
 
 cond("tennis elbow")
     .chronic()
@@ -42,7 +43,8 @@ cond("tennis elbow")
 
 '-  Prepubertal children 2 to < 12 years old ( i . e . , before 12 th birthday )'
 
-'-  Prepubertal child() eq(val("2"), op(BETWEEN), op(LT), val("12"), temporal_unit(YEAR)) age() ( i . e . , before eq(op(LT), val("12")) th age() )'
+'-  Prepubertal child() eq(val("2"), op(BETWEEN), op(LT), val("12"), temporal_unit(YEAR)) 
+    age() ( i . e . , before eq(op(LT), val("12")) th age() )'
 
 intersect(
     child(), 
@@ -69,7 +71,8 @@ intersect(
 
 '-  greater than mild substance use disorder on drugs other than alcohol , nicotine , and marijuana'
 
-'-  eq(op(GT), severity(MILD)) cond("substance use disorder") on drug() except() drug("alcohol") , drug("nicotine") , and drug("marijuana")'
+'-  eq(op(GT), severity(MILD)) cond("substance use disorder") on drug() except() drug("alcohol") , 
+    drug("nicotine") , and drug("marijuana")'
 
 cond("substance use disorder")
     .using(
@@ -183,9 +186,11 @@ org("Helicobacter pylori")
 ```js
 'INC'
 
-'-  Female patients who have symptoms consistent with endometriosis such as pelvic pain , dysmenorrhea , deep dyspareunia , and infertility'
+'-  Female patients who have symptoms consistent with endometriosis such as pelvic pain , 
+    dysmenorrhea , deep dyspareunia , and infertility'
 
-'-  female() patients who have possible() consistent with cond("endometriosis") such as mod("pelvic") obs("pain") , cond("dysmenorrhea") , cond("deep dyspareunia") , and cond("infertility")'
+'-  female() patients who have possible() consistent with cond("endometriosis") such as 
+    mod("pelvic") obs("pain") , cond("dysmenorrhea") , cond("deep dyspareunia") , and cond("infertility")'
 
 intersect(
     female(), 
@@ -211,9 +216,11 @@ intersect(
 ```js
 'INC'
 
-'-  Have not participated in any systematic exercise program for at least six months prior to the start of this project .'
+'-  Have not participated in any systematic exercise program for at least six months 
+    prior to the start of this project .'
 
-'-  Have neg() participated in any mod("systematic") proc("exercise program") for eq(op(GTEQ), val("six"), temporal_unit(MONTH)) prior to the start of this project .'
+'-  Have neg() participated in any mod("systematic") proc("exercise program") for 
+    eq(op(GTEQ), val("six"), temporal_unit(MONTH)) prior to the start of this project .'
 
  neg(
     proc("exercise program")
