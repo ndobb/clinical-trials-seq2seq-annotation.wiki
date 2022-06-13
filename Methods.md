@@ -103,3 +103,72 @@ cond("substance use disorder")
 enc(TRANSFER)
     .loc(hosp("acute care hospitals"))
 ```
+
+## .mod()
+`.mod()` represents modification or specification to an entity.
+
+**Arguments** - 
+- A quoted string, e.g., `mod("lung")`
+
+**Example** -
+```js
+'INC'
+
+'-  No cardiometabolic or inflammatory illness'
+
+'-  neg() mod("cardiometabolic") or mod("inflammatory") cond()'
+
+neg(
+    cond()
+        .mod("cardiometabolic") 
+        .mod("inflammatory")
+)
+```
+
+## .num_filter()
+`.num_filter()` represents a numeric filter.
+
+**Arguments** - 
+- An `eq()`, `and()`, or `or()`.
+
+**Example** -
+```js
+'EXC'
+
+'-  Chronic kidney disease with a Glomerular Filtration Rate < 50 ml / min'
+
+'-  chronic() cond("kidney disease") with a lab("Glomerular Filtration Rate") 
+    eq(op(LT), val("50"), unit("ml"), per(MINUTE))'
+
+intersect(
+    cond("kidney disease")
+        .chronic(), 
+    lab("Glomerular Filtration Rate")
+        .num_filter(
+            eq(op(LT), val("50"), unit("ml"), per(MINUTE))
+        )
+)
+```
+
+## .pol()
+`.pol()` is an abbreviation for "polarity", and represents a range of states such as normal, high, low, positive, and negative.
+
+**Arguments** - 
+- An all-caps enum-like value of one of the following:
+  - `LOW`
+  - `NORMAL`
+  - `HIGH`
+  - `POSITIVE`
+  - `NEGATIVE`
+
+**Example** -
+```js
+'INC'
+
+'-  Helicobacter pylori negative'
+
+'-  org("Helicobacter pylori") pol(NEGATIVE)'
+
+org("Helicobacter pylori")
+    .pol(NEGATIVE)
+```
