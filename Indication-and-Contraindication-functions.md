@@ -28,7 +28,7 @@ indication(
 ```
 
 ## `contraindication()`
-`contraindication()` conversely represents a proc() or drug() which is **unsuitable** for a patient due to other co-morbidities, concomitant treatments, or other reasons.
+`contraindication()` conversely represents a `proc()` or `drug()` which is **unsuitable** for a patient due to other co-morbidities, concomitant treatments, or other reasons.
 
 **Arguments** - 
 - One or more functions.
