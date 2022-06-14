@@ -213,6 +213,7 @@ This example includes several `union()` arguments (`vital("Systolic blood pressu
 - [`enc()`](../wiki/clinical-functions#enc)
 - [`lab()`](../wiki/clinical-functions#lab)
 - [`measurement()`](../wiki/clinical-functions#measurement)
+- [`org()`](../wiki/clinical-functions#org)
 - [`proc()`](../wiki/clinical-functions#proc)
 - [`obs()`](../wiki/clinical-functions#obs)
 - [`social_habit()`](../wiki/clinical-functions#social_habit)
