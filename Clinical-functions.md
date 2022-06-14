@@ -9,6 +9,7 @@
 - [`enc()`](#enc)
 - [`lab()`](#lab)
 - [`measurement()`](#measurement)
+- [`org()`](#org)
 - [`proc()`](#proc)
 - [`obs()`](#obs)
 - [`social_habit()`](#social_habit)
@@ -181,6 +182,35 @@ measurement("Macular thickness")
     .num_filter(
         eq(op(GT), val("300"), unit("microns"))
     )
+```
+
+## `org()`
+`org()` represents an organism (often a bacteria).
+
+**Arguments** - 
+- Quoted Text, e.g., `org("Staphylococcus")`
+
+**Example** -
+```js
+'INC'
+
+'-  First positive CRE culture within 48 hours of admission ( in case of hospitalization )'
+
+'-  eq(temporal_rec(FIRST_TIME)) pol(POSITIVE) org("CRE culture") 
+    eq(op(LTEQ), val("48"), temporal_unit(HOUR), enc(INPATIENT)) of enc(INPATIENT) 
+    ( in case of enc(INPATIENT) )'
+
+seq(
+    enc(INPATIENT),
+    after(
+        org("CRE culture")
+            .temporality(
+                eq(temporal_rec(FIRST_TIME))
+            )
+            .pol(POSITIVE),
+        eq(op(LTEQ), val("48"), temporal_unit(HOUR))
+    )
+)
 ```
 
 ## `proc()`
