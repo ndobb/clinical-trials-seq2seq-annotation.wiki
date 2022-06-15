@@ -67,21 +67,21 @@ cond("infection")
 
 **Example** -
 ```js
-'EXC'
+'INC'
 
-'-  Chronic kidney disease with a Glomerular Filtration Rate < 50 ml / min'
+'-  Patients suffering from chronic pain due to tennis elbow for at least 3 months'
 
-'-  chronic() cond("kidney disease") with a lab("Glomerular Filtration Rate") 
-    eq(op(LT), val("50"), unit("ml"), per(MINUTE))'
+'-  Patients suffering from chronic() obs("pain") due to cond("tennis elbow") for 
+    eq(op(GTEQ), val("3"), temporal_unit(MONTH))'
 
-intersect(
-    cond("kidney disease")
-        .chronic(), 
-    lab("Glomerular Filtration Rate")
-        .num_filter(
-            eq(op(LT), val("50"), unit("ml"), per(MINUTE))
-        )
-)
+obs("pain")
+    .chronic()
+    .caused_by(
+        cond("tennis elbow")
+    )
+    .duration(
+        eq(op(GTEQ), val("3"), temporal_unit(MONTH))
+    )   
 ```
 
 ## .duration()
