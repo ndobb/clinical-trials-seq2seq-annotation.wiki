@@ -1,4 +1,6 @@
+- [`.acute()`](#acute)
 - [`.caused_by()`](#caused_by)
+- [`.chronic()`](#chronic)
 - [`.duration()`](#duration)
 - [`.equiv()`](#equiv)
 - [`.except()`](#except)
@@ -10,6 +12,29 @@
 - [`.possible()`](#possible)
 - [`.temporality()`](#temporality)
 - [`.severity()`](#severity)
+
+## .acute()
+`.acute()` indicates that a given `cond()` has been suffered a relatively short time.
+
+**Arguments** - 
+- No arguments.
+
+**Example** -
+```js
+'INC'
+
+'-  patient with acute() respiratory failure , not intubated'
+
+'-  patient with acute() cond("respiratory failure") , neg() proc("intubated")'
+
+intersect(
+    cond("respiratory failure")
+        .acute(),
+    neg(
+        proc("intubated")
+    )
+)
+```
 
 ## .caused_by()
 `.caused_by()` indicates that the function is caused by another function.
@@ -32,6 +57,31 @@ cond("infection")
     .temporality(
         eq(temporal_per(PAST))
     )
+```
+
+## .chronic()
+`.chronic()` indicates that a given `cond()` has been suffered a for a somewhat long time.
+
+**Arguments** - 
+- No arguments.
+
+**Example** -
+```js
+'EXC'
+
+'-  Chronic kidney disease with a Glomerular Filtration Rate < 50 ml / min'
+
+'-  chronic() cond("kidney disease") with a lab("Glomerular Filtration Rate") 
+    eq(op(LT), val("50"), unit("ml"), per(MINUTE))'
+
+intersect(
+    cond("kidney disease")
+        .chronic(), 
+    lab("Glomerular Filtration Rate")
+        .num_filter(
+            eq(op(LT), val("50"), unit("ml"), per(MINUTE))
+        )
+)
 ```
 
 ## .duration()
