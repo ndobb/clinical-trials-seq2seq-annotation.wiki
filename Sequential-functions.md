@@ -21,7 +21,8 @@
     mod("major operative lower extremity") obs("injury")'
 
 seq(
-    enc().loc(hosp("Stanford Emergency Department")),
+    enc()
+        .loc(hosp("Stanford Emergency Department")),
     during(
         obs("trauma")
     ),
@@ -33,34 +34,72 @@ seq(
 ```
 
 ## after()
-TODO
+`after()` represents an event which follows its preceding argument inside a `seq()` function.
 
 **Arguments** - 
-TODO
+1. A function.
 
 **Example** -
 ```js
-TODO
+'EXC'
+
+'patients referred to other hospital within 30 days after admission'
+
+'patients enc(REFERRAL) to other hosp("hospital") eq(op(LTEQ), temporal_unit(DAY), val("30") after enc(INPATIENT)'
+
+seq(
+    enc(INPATIENT),
+    after(
+        enc(REFERRAL)
+            .loc(hosp("hospital")),
+        eq(op(LTEQ), temporal_unit(DAY), val("30"))
+    )
+)
 ```
 
 ## before()
-TODO
+`before()` represents an event which precedes the previous argument inside a `seq()` function.
 
 **Arguments** - 
-TODO
+1. A function.
 
 **Example** -
 ```js
-TODO
+'EXC'
+
+'-  pre - operative opioid usage within the last six months'
+
+'-  pre - proc("operative") drug("opioid") usage eq(op(LTEQ), temporal_per(PAST), val("six"), temporal_unit(MONTH))'
+
+seq(
+    proc("operative"), 
+    before(
+        drug("opioid")
+            .temporality(
+                eq(op(LTEQ), temporal_per(PAST), val("six"), temporal_unit(MONTH))
+            )
+    )
+)
 ```
 
 ## during()
-TODO
+`during()` represents an event which occurs **at the same time or in the same encounter** as the previous argument inside a `seq()` function.
 
 **Arguments** - 
-TODO
+1. A function.
 
 **Example** -
 ```js
-TODO
+'EXC'
+
+'1.  Patient diagnosis with glioma but before surgery'
+
+'1.  Patient diagnosis with cond("glioma") but before proc("surgery")'
+
+seq(
+    cond("glioma"),
+    before(
+        proc("surgery")
+    )
+)
 ```
