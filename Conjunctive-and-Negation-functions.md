@@ -3,6 +3,7 @@
 **`neg()` is the only negation function**.
 
 - [`and()`](#and)
+- [`if_then()`](#if_then)
 - [`neg()`](#neg)
 - [`or()`](#or)
 
@@ -52,8 +53,32 @@ cond("infection")
   )
 ```
 
+## `if_then()`
+`if_then()` represents criteria that should only be used if the first argument is true. 
+
+**Arguments** - 
+1. The "if" criteria in the form of a function.
+2. The "then" criteria in the form of a function.
+
+**Example** -
+```js
+'EXC'
+
+'2.  Subject , if female , is pregnant or breastfeeding at screening .'
+
+'2.  Subject , if female() , is cond("pregnant") or cond("breastfeeding") at screening .'
+
+if_then(
+    female(),
+    union(
+        cond("pregnant"),
+        cond("breastfeeding")
+    )
+)
+```
+
 ## `neg()`
-`neg()` indicates its arguments should not be true (i.e., are exclusion criteria) . 
+`neg()` indicates its arguments should not be true (i.e., are exclusion criteria). 
 
 **Arguments** - 
 - One or more functions.
@@ -72,5 +97,4 @@ neg(
       eq(temporal_per(PAST))
     )
 )
-
 ```
