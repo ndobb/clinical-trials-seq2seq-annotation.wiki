@@ -71,8 +71,12 @@ The `age()` function does not take any parameters, but instead has a `.num_filte
 <details>
   <summary><strong>Answer<strong></summary>
   
-  ![ex2](https://user-images.githubusercontent.com/10424962/172922036-3c2e006f-1f65-4bb6-b50b-a6810eb93500.gif)
-
+  ```js
+  age()
+    .num_filter(
+        eq(val("20"), op(BETWEEN), val("34"), temporal_unit(YEAR))
+    )
+  ```
 </details>
 
 ## Example 2
@@ -90,9 +94,16 @@ This example states that patients **must have had** a `proc("laryngeal framework
 <details>
   <summary><strong>Answer<strong></summary>
   
-  
-  ![ex3](https://user-images.githubusercontent.com/10424962/172922527-bc55fe66-53ac-40c3-8d2c-91ce3ec4edb4.gif)
-
+  ```js
+  proc("laryngeal framework surgery")
+    .temporality(
+        eq(temporal_per(PAST))
+    )
+    .equiv(
+        proc("thyroplasty"), 
+        proc("arytenoid adduction")
+    )
+  ```
 </details>
 
 ## Example 3
@@ -109,8 +120,15 @@ This example states that patients **must be** `cond("Pregnant")` **or** `cond("l
 <details>
   <summary><strong>Answer<strong></summary>
   
-  ![ex4](https://user-images.githubusercontent.com/10424962/172923049-f8ca222c-5276-4eb4-af82-65cb42750838.gif)
-
+  ```js
+  intersect(
+    union(
+        cond("Pregnant"), 
+        cond("lactating")
+    ),
+    female()    
+  )
+   ```
 </details>
 
 ## Example 4
@@ -128,8 +146,18 @@ This example states that `vital("body mass index")` > 30 should be **equivalent 
 <details>
   <summary><strong>Answer<strong></summary>
   
-  ![ex5](https://user-images.githubusercontent.com/10424962/172923290-8a95c01c-4056-496e-81a8-0f9fe93be7f5.gif)
-
+  ```js
+  cond("obesity")
+    .equiv(
+        vital("body mass index")
+            .equiv(
+                vital("BMI")
+            )
+            .num_filter(
+                eq(op(GT), val("30"), unit("kg"), unit("m 2"))
+            )
+    )
+  ```
 </details>
 
 ## Example 5
@@ -147,8 +175,18 @@ This example finds patients who've had either `proc("immunotherapy")` **or** any
 <details>
   <summary><strong>Answer<strong></summary>
   
-  ![ex6](https://user-images.githubusercontent.com/10424962/173191616-472fd322-4f65-437a-a5cf-d489b736f974.gif)
-
+  ```js
+  union(
+    proc("immunotherapy"),
+    drug("anti PD - 1 agent")
+        .except(
+            drug("nivolumab")
+        )
+  )
+    .temporality(
+        eq(temporal_per(PAST))
+    )
+  ```
 </details>
 
 ## Example 6
@@ -176,8 +214,18 @@ seq(
 <details>
   <summary><strong>Answer<strong></summary>
   
-  ![ex7](https://user-images.githubusercontent.com/10424962/172930666-f1838d65-c931-4a77-8815-2e355d754976.gif)
-
+  ```js
+  seq(
+    enc().loc(hosp("Stanford Emergency Department")),
+    during(
+        obs("trauma")
+    ),
+    during(
+        obs("injury")
+            .mod("major operative lower extremity")
+    )
+  )
+  ```
 </details>
 
 ## Example 7
@@ -197,8 +245,25 @@ This example includes several `union()` arguments (`vital("Systolic blood pressu
 <details>
   <summary><strong>Answer<strong></summary>
   
-  ![ex8](https://user-images.githubusercontent.com/10424962/172936091-29c7db95-e18e-4a2b-ac9d-62eb0ba7e93c.gif)
-
+  ```js
+  union(
+    vital("Systolic blood pressure")
+        .num_filter(
+            eq(op(GTEQ), val("130"), unit("mmHg"))
+        ), 
+    vital("diastolic blood pressure")
+        .num_filter(
+            eq(op(GTEQ), val("80"), unit("mmHg"))
+        ), 
+    drug()
+        .for(
+            cond("hypertension")
+        )
+        .temporality(
+            eq(temporal_per(PRESENT))
+        )
+  )
+  ```
 </details>
 
 # Functions
