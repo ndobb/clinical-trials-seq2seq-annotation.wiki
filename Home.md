@@ -221,9 +221,10 @@ This example includes several `union()` arguments (`vital("Systolic blood pressu
 
 ## [Conjunctive and Negations](../wiki/Conjunctive-and-Negation-functions)
 
-- [`and()`](../wiki/Conjunctive-and-Negation-functions#conjunctive-and-negation-functions#and)
-- [`neg()`](../wiki/Conjunctive-and-Negation-functions#conjunctive-and-negation-functions#neg)
-- [`or()`](../wiki/Conjunctive-and-Negation-functions#conjunctive-and-negation-functions#or)
+- [`and()`](../wiki/Conjunctive-and-Negation-functions#and)
+- [`if_then()`](../wiki/Conjunctive-and-Negation-functions#if_then)
+- [`neg()`](../wiki/Conjunctive-and-Negation-functions#neg)
+- [`or()`](../wiki/Conjunctive-and-Negation-functions#or)
 
 ## [Demographic](../wiki/Demographic-functions)
 - [`adult()`](../wiki/Demographic-functions#adult)
