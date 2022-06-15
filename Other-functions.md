@@ -84,6 +84,7 @@ intersect(
             hosp("medical center")
         )
 )
+```
 
 ## `unit()`
 `unit()` a unit or department within a hospital and **is always within an `.loc()` method**.
