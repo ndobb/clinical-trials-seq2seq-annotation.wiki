@@ -1,6 +1,8 @@
+- [`.caused_by()`](#caused_by)
 - [`.duration()`](#duration)
 - [`.equiv()`](#equiv)
 - [`.except()`](#except)
+- [`.for()`](#for)
 - [`.loc()`](#loc)
 - [`.mod()`](#mod)
 - [`.num_filter()`](#num_filter)
@@ -8,6 +10,29 @@
 - [`.possible()`](#possible)
 - [`.temporality()`](#temporality)
 - [`.severity()`](#severity)
+
+## .caused_by()
+`.caused_by()` indicates that the function is caused by another function.
+
+**Arguments** - 
+- A function which is the cause.
+
+**Example** -
+```js
+'EXC'
+
+'-  Patients with a prior documented infection with mycormycetes'
+
+'-  Patients with a eq(temporal_per(PAST)) documented cond("infection") with org("mycormycetes")'
+
+cond("infection")
+    .caused_by(
+        org("mycormycetes")
+    )
+    .temporality(
+        eq(temporal_per(PAST))
+    )
+```
 
 ## .duration()
 `.duration()` represents a temporal filter describing a duration of time.
@@ -85,6 +110,30 @@ cond("substance use disorder")
                 drug("nicotine"), 
                 drug("marijuana")
             )
+    )
+```
+
+## .for()
+`.for()` indicates that a `drug()`, `enc()`, `proc()` is use used or done as treatment for something else.
+
+**Arguments** - 
+- A function (nearly always a `cond()`) to be treated.
+
+**Example** -
+```js
+'EXC'
+
+'6.  hospitalized for AF in the past three months .'
+
+'6.  enc(INPATIENT) for cond("AF") in the 
+     eq(temporal_per(PAST), val("three"), temporal_unit(MONTH)) .'
+
+enc(INPATIENT)
+    .for(
+        cond("AF")
+    )
+    .temporality(
+        eq(temporal_per(PAST), val("three"), temporal_unit(MONTH))
     )
 ```
 
