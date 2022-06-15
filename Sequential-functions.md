@@ -45,7 +45,8 @@ seq(
 
 'patients referred to other hospital within 30 days after admission'
 
-'patients enc(REFERRAL) to other hosp("hospital") eq(op(LTEQ), temporal_unit(DAY), val("30") after enc(INPATIENT)'
+'patients enc(REFERRAL) to other hosp("hospital") 
+ eq(op(LTEQ), temporal_unit(DAY), val("30") after enc(INPATIENT)'
 
 seq(
     enc(INPATIENT),
@@ -69,7 +70,8 @@ seq(
 
 '-  pre - operative opioid usage within the last six months'
 
-'-  pre - proc("operative") drug("opioid") usage eq(op(LTEQ), temporal_per(PAST), val("six"), temporal_unit(MONTH))'
+'-  pre - proc("operative") drug("opioid") usage 
+    eq(op(LTEQ), temporal_per(PAST), val("six"), temporal_unit(MONTH))'
 
 seq(
     proc("operative"), 
