@@ -92,7 +92,7 @@ if_then(
 '-  neg() eq(temporal_per(PAST)) cond("hypertension") '
 
 neg(
-  cond("infection")
+  cond("hypertension")
     .temporality(
       eq(temporal_per(PAST))
     )
