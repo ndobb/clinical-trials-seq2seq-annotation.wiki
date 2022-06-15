@@ -216,7 +216,8 @@ seq(
   
   ```js
   seq(
-    enc().loc(hosp("Stanford Emergency Department")),
+    enc()
+        .loc(hosp("Stanford Emergency Department")),
     during(
         obs("trauma")
     ),
