@@ -2,6 +2,7 @@
 - [`clin()`](#clin)
 - [`hosp()`](#hosp)
 - [`res()`](#res)
+- [`risk()`](#risk)
 - [`unit()`](#unit)
 
 ## `insur()`
@@ -113,6 +114,26 @@ proc("transplant")
             eq(temporal_rec(FIRST_TIME))
         )
         .mod("kidney")
+```
+
+## `risk()`
+`risk()` refers to a patient's risk of having a given `cond()` or other function.
+
+**Arguments** - 
+- A function (typically a `cond()`) for which patients are at risk.
+
+**Example** -
+```js
+'INC'
+
+'3.  Any patient who is high risk for SOS irrespective of conditioning regimen :'
+
+'3.  Any patient who is pol(HIGH) risk() for cond("SOS") irrespective of conditioning regimen :'
+
+risk(
+    cond("SOS")
+)
+.pol(HIGH)
 ```
 
 ## `unit()`
