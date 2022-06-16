@@ -11,6 +11,7 @@
 - [`.num_filter()`](#num_filter)
 - [`.pol()`](#pol)
 - [`.possible()`](#possible)
+- [`.prov()`](#prov)
 - [`.temporality()`](#temporality)
 - [`.severity()`](#severity)
 
