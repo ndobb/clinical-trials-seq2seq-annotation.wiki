@@ -279,7 +279,7 @@ neg(
 ```
 
 ## .num_filter()
-`.num_filter()` represents a numeric filter.
+`.num_filter()` represents a numeric filter (if a quantitative function, like a `lab()` or `vital()`), or alternatively a stage or grade of disease.
 
 **Arguments** - 
 - An `eq()`, `and()`, or `or()`.
