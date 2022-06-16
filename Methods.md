@@ -326,6 +326,24 @@ intersect(
 )
 ```
 
+## .prov()
+`.prov()` represents a provider or specialty.
+
+**Arguments** - 
+- A quoted string, e.g., `prov("pediatrician")`
+
+**Example** -
+```js
+'INC'
+
+'-  Referred to a psychological therapies service'
+
+'-  enc(REFERRAL) to a prov("psychological therapies service")'
+
+enc(REFERRAL)
+    .prov("psychological therapies service")
+```
+
 ## .temporality()
 `.temporality()` represents a filter of time or dates.
 
