@@ -5,6 +5,7 @@
 - [`.equiv()`](#equiv)
 - [`.except()`](#except)
 - [`.for()`](#for)
+- [`.found_by()`](#found_by)
 - [`.loc()`](#loc)
 - [`.min_count()`](#min_count)
 - [`.mod()`](#mod)
@@ -186,6 +187,33 @@ enc(INPATIENT)
     )
     .temporality(
         eq(temporal_per(PAST), val("three"), temporal_unit(MONTH))
+    )
+```
+
+## .found_by()
+`.found_by()` indicates that a `cond()` or `obs()` was found by the use of one or more `proc()`s.
+
+**Arguments** - 
+- One or more `proc()`s.
+
+**Example** -
+```js
+'INC'
+
+'-  Likely suffer from moderate to severe OSA based on history and physical'
+
+'-  possible() suffer from eq(severity(MILD), op(BETWEEN), severity(SEVERE)) cond("OSA") based on eq(temporal_per(PAST)) and proc("physical")'
+
+cond("OSA")
+    .possible()
+    .found_by(
+        proc("physical")
+    )
+    .severity(
+        eq(severity(MILD), op(BETWEEN), severity(SEVERE))
+    )
+    .temporality(
+        eq(temporal_per(PAST))
     )
 ```
 
