@@ -6,6 +6,7 @@
 - [`.except()`](#except)
 - [`.for()`](#for)
 - [`.loc()`](#loc)
+- [`.min_count()`](#min_count)
 - [`.mod()`](#mod)
 - [`.num_filter()`](#num_filter)
 - [`.pol()`](#pol)
@@ -204,6 +205,26 @@ enc(INPATIENT)
 
 enc(TRANSFER)
     .loc(hosp("acute care hospitals"))
+```
+
+## .min_count()
+`.min_count()` represents the minimum number of times an event must occur.
+
+**Arguments** - 
+- An `eq()`, `and()`, or `or()`.
+
+**Example** -
+```js
+'INC'
+
+'1.  At least two relatives willing to participate in the screening programme .'
+
+'1.  eq(op(GTEQ), val("two")) family_member() willing to participate participate in the screening programme .'
+
+family_member()
+    .min_count(
+        eq(op(GTEQ), val("two"))
+    )
 ```
 
 ## .mod()
