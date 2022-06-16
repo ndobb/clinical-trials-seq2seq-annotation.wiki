@@ -63,7 +63,7 @@ cond("infection")
 ```
 
 ## .chronic()
-`.chronic()` indicates that a given `cond()` has been suffered a for a somewhat long time.
+`.chronic()` indicates that a given `cond()` has been suffered for a longer span of time.
 
 **Arguments** - 
 - No arguments.
