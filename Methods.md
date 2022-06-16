@@ -202,7 +202,8 @@ enc(INPATIENT)
 
 '-  Likely suffer from moderate to severe OSA based on history and physical'
 
-'-  possible() suffer from eq(severity(MILD), op(BETWEEN), severity(SEVERE)) cond("OSA") based on eq(temporal_per(PAST)) and proc("physical")'
+'-  possible() suffer from eq(severity(MILD), op(BETWEEN), severity(SEVERE)) cond("OSA") 
+    based on eq(temporal_per(PAST)) and proc("physical")'
 
 cond("OSA")
     .possible()
