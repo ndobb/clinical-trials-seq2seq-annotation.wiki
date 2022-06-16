@@ -1,6 +1,7 @@
 - [`insur()`](#insur)
 - [`clin()`](#clin)
 - [`hosp()`](#hosp)
+- [`res()`](#res)
 - [`unit()`](#unit)
 
 ## `insur()`
@@ -84,6 +85,34 @@ intersect(
             hosp("medical center")
         )
 )
+```
+
+## `res()`
+`res()` refers to a **residence** and **is always within an `.loc()` method**.
+
+**Arguments** - 
+- Quoted Text, e.g., `res("Germany")`
+
+**Example** -
+```js
+'INC'
+
+'-  patients recipients in France from 2008 to 2015 of a first kidney transplant'
+
+'-  patients recipients in loc(res("France")) from eq(val("2008"), op(BETWEEN), val("2015")) 
+    of a eq(temporal_rec(FIRST_TIME)) mod("kidney") proc("transplant")
+
+proc("transplant")
+        .loc(
+            res("France")
+        )
+        .temporality(
+            eq(val("2008"), op(BETWEEN), val("2015"))
+        )
+        .temporality(
+            eq(temporal_rec(FIRST_TIME))
+        )
+        .mod("kidney")
 ```
 
 ## `unit()`
