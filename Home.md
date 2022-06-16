@@ -100,8 +100,10 @@ This example states that patients **must have had** a `proc("laryngeal framework
         eq(temporal_per(PAST))
     )
     .equiv(
-        proc("thyroplasty"), 
-        proc("arytenoid adduction")
+        union(
+            proc("thyroplasty"), 
+            proc("arytenoid adduction")
+        )
     )
   ```
 </details>
