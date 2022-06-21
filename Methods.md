@@ -1,5 +1,6 @@
 - [`.acute()`](#acute)
 - [`.caused_by()`](#caused_by)
+- [`.change()`](#change)
 - [`.chronic()`](#chronic)
 - [`.duration()`](#duration)
 - [`.equiv()`](#equiv)
@@ -60,6 +61,30 @@ cond("infection")
     .temporality(
         eq(temporal_per(PAST))
     )
+```
+
+## .change()
+`.change()` represents that a function may **change** or **is unstable**.
+
+**Arguments** - 
+- A function which is changing or unstable.
+
+**Example** -
+```js
+'EXC'
+
+'-  4.  uncontrolled hypertension ( diastolic BP > 110 mmHg )'
+
+'-  4. change() cond("hypertension") ( vital("diastolic BP") eq(op(GT), val("110"), unit("mmHg")) )'
+
+cond("hypertension")
+    .change()
+    .equiv(
+        vital("diastolic BP")
+            .num_filter(
+                eq(op(GT), val("110"), unit("mmHg"))
+            )
+        )
 ```
 
 ## .chronic()
