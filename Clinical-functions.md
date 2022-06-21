@@ -13,6 +13,7 @@
 - [`proc()`](#proc)
 - [`obs()`](#obs)
 - [`social_habit()`](#social_habit)
+- [`spec()`](#spec)
 - [`vital()`]()
 
 ## `allergy()`
@@ -279,6 +280,33 @@ neg(
         .num_filter(
             eq(op(GT), val("2"), unit("alcoholic drinks"), per(DAY))
         )
+)
+```
+
+## `spec()`
+`spec()` represents a specimen, usual used as part of a lab or microbiology test.
+
+**Arguments** - 
+- Quoted Text, e.g., `spec("blood samples")`
+
+**Example** -
+```js
+'EXC'
+
+'-  Children with congenital anomalies or without valid arterial and venous umbilical cord samples'
+
+'-  child() with cond("congenital anomalies") or neg() valid mod("arterial") and mod("venous") spec("umbilical cord samples")'
+
+union(
+    child(),
+    union(
+        cond("congenital anomalies"),
+        neg(
+            spec("umbilical cord samples")
+                .mod("arterial")
+                .mod("venous")
+        )
+    )
 )
 ```
 
