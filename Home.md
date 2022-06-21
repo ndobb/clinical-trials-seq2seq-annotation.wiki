@@ -285,6 +285,7 @@ This example includes several `union()` arguments (`vital("Systolic blood pressu
 - [`proc()`](../wiki/clinical-functions#proc)
 - [`obs()`](../wiki/clinical-functions#obs)
 - [`social_habit()`](../wiki/clinical-functions#social_habit)
+- [`spec()`](../wiki/clinical-functions#spec)
 - [`vital()`](../wiki/clinical-functions#vital)
 
 ## [Conjunctive and Negations](../wiki/Conjunctive-and-Negation-functions)
