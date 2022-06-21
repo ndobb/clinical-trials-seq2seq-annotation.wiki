@@ -8,7 +8,7 @@
 - [`or()`](#or)
 
 ## `and()`
-`and()` indicates that two `eq()`s must both be true. 
+`and()` indicates that two or more `eq()`s must all be true. 
 
 **Arguments** - 
 - Two or more `eq()`s.
