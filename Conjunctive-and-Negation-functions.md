@@ -17,18 +17,20 @@
 ```js
 'INC'
 
-'-  Past use of opioids in the preceding three months .'
+'3.  Patients ≥ 1 and ≤ 6 months after type I myocardial infarction'
 
-'-  eq(temporal_per(PAST)) use of drug("opioids") in the 
-    eq(temporal_per(PAST), val("three"), temporal_unit(MONTH)) '
+'3.  Patients eq(op(GTEQ), val("1")) and eq(op(LTEQ), val("6"), temporal_unit(MONTH)) after eq(unit("type"), val("I")) cond("myocardial infarction")'
 
-drug("opioids")
-  .temporality(
-    and(
-      eq(temporal_per(PAST)),
-      eq(temporal_per(PAST), val("three"), temporal_unit(MONTH))
+cond("myocardial infarction")
+    .num_filter(
+        eq(unit("type"), val("I"))
     )
-  )
+    .duration(
+        and(
+            eq(op(GTEQ), val("1"), temporal_unit(MONTH)),
+            eq(op(LTEQ), val("6"), temporal_unit(MONTH))
+        )
+    )
 ```
 
 ## `or()`
