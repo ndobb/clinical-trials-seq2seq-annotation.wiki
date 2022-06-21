@@ -19,7 +19,8 @@
 
 '-  Past use of opioids in the preceding three months .'
 
-'-  eq(temporal_per(PAST)) use of drug("opioids") in the eq(temporal_per(PAST), val("three"), temporal_unit(MONTH)) '
+'-  eq(temporal_per(PAST)) use of drug("opioids") in the 
+    eq(temporal_per(PAST), val("three"), temporal_unit(MONTH)) '
 
 drug("opioids")
   .temporality(
