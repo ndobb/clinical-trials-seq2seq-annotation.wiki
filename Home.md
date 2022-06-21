@@ -332,6 +332,7 @@ This example includes several `union()` arguments (`vital("Systolic blood pressu
 # [Methods](../wiki/Methods)
 - [`.acute()`](../wiki/Methods#acute)
 - [`.caused_by()`](../wiki/Methods#caused_by)
+- [`.change()`](../wiki/Methods#change)
 - [`.chronic()`](../wiki/Methods#chronic)
 - [`.duration()`](../wiki/Methods#duration)
 - [`.equiv()`](../wiki/Methods#equiv)
