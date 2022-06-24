@@ -78,7 +78,10 @@ $ git push --set-upstream origin batch1_attempt1
 
 5. Nic will review and make comments. Revise as needed, and afterward merge your changes.
 
-6. Nic will load the next batch of files.
+6. Nic will load the next batch of files. Begin the next set of annotations by pulling again from `main`.
+```sh
+$ git pull
+```
 
 # Examples
 
