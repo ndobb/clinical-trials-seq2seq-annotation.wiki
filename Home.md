@@ -1,5 +1,6 @@
 - [Task Description](#task-description)
 - [Tools](#tools)
+- [Process](#process)
 - [Examples](#examples)
 - [Functions](#functions)
 - [Methods](#methods)
@@ -51,7 +52,33 @@ The file structure of the annotation looks like:
 As each annotation file is finished, move the completed file from the `Reviewing/batch<x>` folder to the corresponding `Completed/batch<x>` folder:
 ![tool1](https://user-images.githubusercontent.com/10424962/173407774-9eedea10-8652-44d8-9875-e1150df2f08b.gif)
 
-Let's go through a few examples.
+# Process
+Batches of 100 files to be annotated can be found under `Reviewing/batch<x>` in each repo, as discussed above. Before annotating each batch, begin by doing the following:
+
+1. Make sure your commits are up to date and make a new `git` branch  
+```sh
+# Pull latest
+$ git pull
+
+# Make new branch. The branch name can be whatever you'd like
+$ git checkout -b batch1_attempt1
+```
+
+2. Next, complete the annotation for the 100 notes you are working on.
+
+3. Have git track your changed files and create a commit, then push to GitHub.
+```sh
+$ git add . 
+$ git commit -m "Committing first attempt at batch1"
+$ git push --set-upstream origin batch1_attempt1
+```
+
+4. Finally, in GitHub, create a `Pull Request` and set [ndobb](https://github.com/ndobb) as a Reviewer.
+![image](https://user-images.githubusercontent.com/10424962/175698089-9264cede-59a0-4034-9de6-7d4b466f7a89.png)
+
+5. Nic will review and make comments. Revise as needed, and afterward merge your changes.
+
+6. Nic will load the next batch of files.
 
 # Examples
 
