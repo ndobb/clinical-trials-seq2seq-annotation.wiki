@@ -96,7 +96,7 @@ ethnic("African American")
 `family_member()` represents a member of a patient's family. 
 
 **Arguments** - 
-- No arguments.
+- A function representing what the family member(s) suffer from.
 
 **Example** -
 ```js
