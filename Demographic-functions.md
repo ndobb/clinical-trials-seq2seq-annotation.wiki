@@ -114,7 +114,7 @@ union(
     union(
         cond("malignant hyperthermia"),
         family_member(
-          cond("malignant hyperthermia")
+            cond("malignant hyperthermia")
         )
     )
     .temporality(
