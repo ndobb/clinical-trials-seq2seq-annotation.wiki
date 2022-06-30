@@ -5,6 +5,7 @@
 - [`allergy()`](#allergy)
 - [`clin_score()`](#clin_score)
 - [`cond()`](#cond)
+- [`code()`](#code)
 - [`drug()`](#drug)
 - [`enc()`](#enc)
 - [`lab()`](#lab)
@@ -82,6 +83,24 @@ cond("Diabetes")
   .mod("Type 2")
   .temporality(
      eq(temporal_per(PAST), val("2"), temporal_unit(YEAR))
+  )
+```
+
+## `code()`
+`code()` are references to medical or other codes within coding systems such as ICD-10.
+
+**Arguments** - 
+- Quoted Text, e.g., `code("J14")`.
+
+**Example** -
+```js
+'- Diagnosed with rheumatic chorea ( ICD-10 I02.0 )'
+
+'- Diagnosed with cond("rheumatic chorea") ( ICD-10 code("I02.0") )'
+
+cond("rheumatic chorea")
+  .equiv(
+      code("I02.0")
   )
 ```
 
