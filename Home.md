@@ -306,6 +306,7 @@ This example includes several `union()` arguments (`vital("Systolic blood pressu
 
 - [`allergy()`](../wiki/clinical-functions#allergy)
 - [`clin_score()`](../wiki/clinical-functions#clin_score)
+- [`code()`](../wiki/clinical-functions#code)
 - [`cond()`](../wiki/clinical-functions#cond)
 - [`drug()`](../wiki/clinical-functions#drug)
 - [`enc()`](../wiki/clinical-functions#enc)
