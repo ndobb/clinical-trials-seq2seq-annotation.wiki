@@ -7,6 +7,7 @@
 - [`family_member()`](#family_member)
 - [`female()`](#female)
 - [`male()`](#male)
+- [`male()`](#mother)
 
 ## `adult()`
 `adult()` represents a criterion for adult patients (i.e., over 18 years of age). 
