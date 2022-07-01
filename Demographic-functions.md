@@ -96,7 +96,7 @@ ethnic("African American")
 `family_member()` represents a member of a patient's family. 
 
 **Arguments** - 
-- A function representing what the family member(s) suffer from.
+- A function representing what the family member(s) suffer from or have experience.
 
 **Example** -
 ```js
@@ -173,3 +173,24 @@ intersect(
 )
 ```
 
+## `mother()`
+`mother()` represents the mother of a patient. 
+
+**Arguments** - 
+- A function representing what the family member(s) suffer from or have experience.
+
+**Example** -
+```js
+'INC'
+
+'-  Maternal age ≥ 18 yrs'
+
+'-  Maternal age() eq(op(GTEQ), val("18"), temporal_unit(YEAR))'
+
+mother(
+    age()
+        .num_filter(
+            eq(op(GTEQ), val("18"), temporal_unit(YEAR))
+        )
+)
+```
