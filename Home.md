@@ -334,6 +334,7 @@ This example includes several `union()` arguments (`vital("Systolic blood pressu
 - [`family_member()`](../wiki/Demographic-functions#family_member)
 - [`female()`](../wiki/Demographic-functions#female)
 - [`male()`](../wiki/Demographic-functions#male)
+- [`mother()`](../wiki/Demographic-functions#mother)
 
 ## [Indications and Contraindications](../wiki/Indication-and-Contraindication-functions)
 - [`indication()`](../wiki/Indication-and-Contraindication-functions#indication)
