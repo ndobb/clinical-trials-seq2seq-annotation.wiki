@@ -97,7 +97,7 @@ ethnic("African American")
 `family_member()` represents a member of a patient's family. 
 
 **Arguments** - 
-- A function representing what the family member(s) suffer from or have experience.
+- A function representing what the family member(s) suffer from or have experienced.
 
 **Example** -
 ```js
@@ -178,7 +178,7 @@ intersect(
 `mother()` represents the mother of a patient. 
 
 **Arguments** - 
-- A function representing what the family member(s) suffer from or have experience.
+- A function representing what the patient's mother has suffered from or experienced.
 
 **Example** -
 ```js
