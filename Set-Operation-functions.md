@@ -3,7 +3,7 @@
 - [`union()`](#union)
 
 ## `criteria()`
-`criteria()` refers to a ***count of criteria** which a patient must meet.
+`criteria()` refers to a ***count of criteria*** which a patient must meet.
 
 **Arguments** - 
 - Two or more functions.
