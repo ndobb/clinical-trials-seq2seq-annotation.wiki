@@ -347,6 +347,7 @@ This example includes several `union()` arguments (`vital("Systolic blood pressu
 - [`seq()`](../wiki/Sequential-functions#seq)
 
 ## [Set Operations](../wiki/Set-Operation-functions)
+- [`criteria()`](../wiki/Set-Operation-functions#criteria)
 - [`intersect()`](../wiki/Set-Operation-functions#intersect)
 - [`union()`](../wiki/Set-Operation-functions#union)
 
