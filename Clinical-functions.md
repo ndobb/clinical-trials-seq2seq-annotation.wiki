@@ -15,6 +15,7 @@
 - [`obs()`](#obs)
 - [`social_habit()`](#social_habit)
 - [`spec()`](#spec)
+- [`survey_or_questionnaire()`](#survey_or_questionnaire)
 - [`vital()`]()
 
 ## `allergy()`
@@ -327,6 +328,30 @@ union(
         )
     )
 )
+```
+
+## `spec()`
+`survey_or_questionnaire()` represents a patients response to a survey or questionnaire.
+
+**Arguments** - 
+- Quoted Text, e.g., `survey_or_questionnaire("Personal Happiness Scale test")`
+
+**Example** -
+```js
+'INC'
+
+'2.  Screen positive for PTSD ( Child Trauma Screening Questionnaire = 5 or higher )'
+
+'2.  Screen pol(POSITIVE) for cond("PTSD") ( survey_or_questionnaire("Child Trauma Screening Questionnaire") eq(op(EQ), val("5"), op(GTEQ)) )'
+
+cond("PTSD")
+    .pol(POSITIVE)
+    .equiv(
+        survey_or_questionnaire("Child Trauma Screening Questionnaire")
+            .num_filter(
+                eq(op(EQ), val("5"), op(GTEQ))
+            )
+    )
 ```
 
 ## `vital()`
