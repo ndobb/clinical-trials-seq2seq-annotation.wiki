@@ -330,7 +330,7 @@ union(
 )
 ```
 
-## `spec()`
+## `survey_or_questionnaire()`
 `survey_or_questionnaire()` represents a patients response to a survey or questionnaire.
 
 **Arguments** - 
