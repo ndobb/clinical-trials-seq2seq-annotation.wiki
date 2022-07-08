@@ -6,6 +6,7 @@
 - [`ethnic()`](#ethnic)
 - [`family_member()`](#family_member)
 - [`female()`](#female)
+- [`lang()`](#lang)
 - [`male()`](#male)
 - [`mother()`](#mother)
 
@@ -144,6 +145,33 @@ intersect(
         cond("lactating")
     ),
     female()
+)
+```
+
+## `lang()`
+`lang()` represents a patient's language. 
+
+**Arguments** - 
+- Quoted Text, e.g., `lang("French")`
+
+**Example** -
+```js
+'EXC'
+
+'2.  Not speaking English before age 5 years .'
+
+'2.  neg() speaking lang("English") before age() eq(val("5"), temporal_unit(YEAR)) .'
+
+neg(
+    seq(
+        lang("English"),
+        before(
+            age()
+                .num_filter(
+                    eq(val("5"), temporal_unit(YEAR))
+                )
+        )
+    )
 )
 ```
 
