@@ -15,6 +15,7 @@
 - [`.possible()`](#possible)
 - [`.prov()`](#prov)
 - [`.temporality()`](#temporality)
+- [`.type()`](#type)
 - [`.severity()`](#severity)
 
 ## .acute()
@@ -426,6 +427,29 @@ enc(REFERRAL)
             eq(op(GTEQ), val("six"), temporal_unit(MONTH))
         )
     )
+```
+
+## .type()
+`.type()` represents the **type or source** of a diagnosis or condition.
+
+**Arguments** - 
+- An all-caps enum-like value of one of the following:
+  - `ADMITTING`
+  - `DISCHARGE`
+  - `PROBLEM_LIST`
+
+**Example** -
+```js
+'EXC'
+
+'-  Hypertensive urgency or emergency as an admission diagnosis'
+
+'-  cond("Hypertensive") mod("urgency") or mod("emergency") as an type(ADMITTING) diagnosis'
+
+cond("Hypertensive")
+    .mod("urgency")
+    .mod("emergency")
+    .type(ADMITTING)
 ```
 
 ## .severity()
