@@ -29,7 +29,7 @@ neg(
 `clin()` a clinic and **is always within an `.loc()` method**.
 
 **Arguments** - 
-- Quoted Text, e.g., `clinic("Adult Medicine Clinic")`, **or**
+- Quoted Text, e.g., `clin("Adult Medicine Clinic")`, **or**
 - No arguments.
 
 **Example** -
