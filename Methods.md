@@ -17,6 +17,7 @@
 - [`.temporality()`](#temporality)
 - [`.type()`](#type)
 - [`.severity()`](#severity)
+- [`.stable()`](#stable)
 
 ## .acute()
 `.acute()` indicates that a given `cond()` has been suffered a relatively short time.
@@ -473,4 +474,28 @@ obs("injury")
     .severity(SEVERE)
     .mod("orbital")
     .mod("ophthalmic")
+```
+
+## .stable()
+`.stable()` indicates that a condition (or other function) is stable and not fluctuating, etc.
+
+**Arguments** - 
+- No arguments.
+
+**Example** -
+```js
+'INC'
+
+'-  Weight stable ( ± 5 kg ) for at least 6 months'
+
+'-  measurement("Weight") stable() ( eq(op(PLUS_MINUS), val("5"), unit("kg")) ) for eq(op(GTEQ), val("6"), temporal_unit(MONTH))'
+
+measurement("Weight")
+    .stable()
+    .num_filter(
+        eq(op(PLUS_MINUS), val("5"), unit("kg"))
+    )
+    .duration(
+        eq(op(GTEQ), val("6"), temporal_unit(MONTH))
+    )
 ```
