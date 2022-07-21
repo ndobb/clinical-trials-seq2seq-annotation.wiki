@@ -384,3 +384,4 @@ This example includes several `union()` arguments (`vital("Systolic blood pressu
 - [`.temporality()`](../wiki/Methods#temporality)
 - [`.type()`](../wiki/Methods#type)
 - [`.severity()`](../wiki/Methods#severity)
+- [`.stable()`](../wiki/Methods#stable)
