@@ -488,7 +488,8 @@ obs("injury")
 
 '-  Weight stable ( ± 5 kg ) for at least 6 months'
 
-'-  measurement("Weight") stable() ( eq(op(PLUS_MINUS), val("5"), unit("kg")) ) for eq(op(GTEQ), val("6"), temporal_unit(MONTH))'
+'-  measurement("Weight") stable() ( eq(op(PLUS_MINUS), val("5"), unit("kg")) ) 
+    for eq(op(GTEQ), val("6"), temporal_unit(MONTH))'
 
 measurement("Weight")
     .stable()
