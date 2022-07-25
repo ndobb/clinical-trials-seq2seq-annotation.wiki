@@ -59,7 +59,7 @@ seq(
 ```
 
 ## before()
-`before()` represents an event which precedes the previous argument inside a `seq()` function.
+`before()` represents an event which occurs before the previous argument inside a `seq()` function.
 
 **Arguments** - 
 1. A function.
@@ -94,14 +94,23 @@ seq(
 ```js
 'EXC'
 
-'1.  Patient diagnosis with glioma but before surgery'
+'-  history of medication for PE treatment at the time of first admission'
 
-'1.  Patient diagnosis with cond("glioma") but before proc("surgery")'
+'-  eq(temporal_per(PAST)) of drug() for cond("PE") treatment at the time of eq(temporal_rec(FIRST_TIME)) enc(INPATIENT)'
 
 seq(
-    cond("glioma"),
-    before(
-        proc("surgery")
+    drug()
+        .temporality(
+            eq(temporal_per(PAST))
+        )
+        .for(
+            cond("PE")
+        ),
+    during(
+        enc(INPATIENT)
+            .temporality(
+                eq(temporal_rec(FIRST_TIME))
+            )
     )
 )
 ```
