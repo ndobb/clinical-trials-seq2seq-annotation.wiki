@@ -74,12 +74,12 @@ seq(
     eq(op(LTEQ), temporal_per(PAST), val("six"), temporal_unit(MONTH))'
 
 seq(
-    proc("operative"), 
-    before(
-        drug("opioid")
+    drug("opioid")
             .temporality(
                 eq(op(LTEQ), temporal_per(PAST), val("six"), temporal_unit(MONTH))
-            )
+            ),
+    before( 
+        proc("operative") 
     )
 )
 ```
